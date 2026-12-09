@@ -1,0 +1,13 @@
+.lake/
+__pycache__/
+.pytest_cache/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+audit_axioms.txt
+audit_out.txt

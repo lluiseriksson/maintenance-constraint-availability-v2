@@ -1,0 +1,1641 @@
+AIRR.SCIENCE · ARR-2025-4MV7NKFB2G9KXV82 v2 [Mind Science] 9 Dec 2026
+
+The Maintenance Constraint:
+Exact Resource-Feasibility Boundaries, Multi-Feature
+Collapse Thresholds, and Encoding-Map Trade-Offs for
+Finite-Budget Cognitive Availability
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+ARR-2025-4MV7NKFB2G9KXV82 (v2: December 9, 2026; v1: December 24, 2025)
+
+Abstract
+We present a completely self-contained, mathematically rigorous, and formally verified
+revision (v2) of ARR-2025-4MV7NKFB2G9KXV82. Whereas the archived first version was a
+seven-page conceptual essay that contained no proofs of its own and relied on an external
+quantum-coherence anchor, this revision develops a substrate-general classical mathematical
+theory of finite-resource maintenance-constrained information-processing systems and resolves
+every technical objection identified in the archived assessments:
+(i) Classical Coarse-Grained Maintenance Power Floors: For any finite-state reversible Markov
+substrate (X , Q, π) with spectral gap γgap > 0 and any coarse-grained functional feature
+map f : X → Y, we combine the Log–Hellinger inequality, Poincaré spectral-gap domination,
+Cauchy–Schwarz block contraction, and the Brahmagupta–Fibonacci identity to prove that
+holding target block occupancy p = 1p
+− ε > πB requires
+p thermodynamic maintenance power
+Pthermo (µ) ≥ kB T σ(µ) ≥ 4kB T γgap ( p(1 − πB ) − (1 − p)πB )2 ≥ 4kB T γgap (p − πB )2 >
+0, eliminating v1’s quantum-coherence crutch and microstate-only gap. For lumped
+binary channels we prove exact 4-strong-convexity discrete-time and continuous-time KL
+dissipation floors, and we explicitly separate Tier I thermodynamic floors (kB T ) from Tier II
+hardware/metabolic scales (Eop ≥ kB T ln 2) together with a non-reversible outward-flux
+bound.
+(ii) Multi-Feature Operational Cut, Superadditive Cross-Talk, and Capacity Collapse: Incorporating error tolerance ε, holding horizon T , resting housekeeping baseline Pbase , and pairwise
+cross-talk coupling Ckj ≥ 0, we prove exact superadditivity of coupled holding power, refute
+naive additive operational cuts via an explicit two-feature witness (2 + 2 = 4 < 6 < 10),
+2
+prove the exact symmetric
+p quadratic capacity law Psym (m) = cκm + c(γ − κ)m with
+sublinear ceiling mmax ≤ Bnet /(cκ) and uniform overload collapse, establish the exact
+loading-vs.-holding crossover horizon T ⋆ = (WB − WA )/(PA − PB ), and prove an exact
+Bernoulli rational exit-time certificate for unmaintained discrete-time decay.
+(iii) Exact KKT Water-Filling Pareto Frontier and Sharp Availability
+Extinction: For hetP
+erogeneous
+multi-feature
+availability
+maximization
+V
+(u)
+=
+w
+k k uk /(uk + γk ) under
+P
+c
+u
+≤
+B
+,
+we
+prove
+global
+optimality
+purely
+algebraically
+via AM–GM Lanet
+k k k
+grangian certification, deriving exact closed-form water-filling allocations, exact critical
+entry
+budgets
+concave Pareto frontier V ⋆ (Bnet ) =
+P
+P Bcrit√(r), and2 the piecewise-rational
+P
+wj cj γj ) /(Bnet + j≤r cj γj ). Features with maintenance-efficiency
+j≤r wj − (
+j≤r
+index ρk = wk /(ck γk ) ≤ µ⋆ (Bnet ) drop identically to zero availability, even when their task
+weight strictly exceeds that of surviving features (witnessed at w2 = 9 > w1 = 4).
+(iv) Well-Posed Encoding-Map Active Inference and Discrete Duality Gaps: Introducing an
+explicit belief-to-substrate encoding map Φ : Q × Π → Msub , we prove an encoding
+non-invariance obstruction (identical Fvar (q) yet P (Φ1 ) = 1/4 > 0 = P (Φ2 )), establish
+dimensional scale invariance of JΦ = Fvar + (λ̃βeff T )Pmaint (Φ) in dimensionless nats,
+prove revealed-preference monotonicity and the exact policy-switch threshold λsw = (F2 −
+F1 )/(P1 − P2 ), and construct a three-encoding witness demonstrating a strict duality gap
+
+1
+
+(∆ = 3/2) where hard budget caps select an intermediate encoding unreachable by any
+linear penalty λ ≥ 0.
+(v) Four-Regime Separation Theorem (Explicit Retraction of v1 Section 4.5): We explicitly
+retract v1’s false equivalence between stationary-population free-baseline regimes and
+passive stability, proving logical independence across all four truth-table cells via exact
+four-state classical and qubit pure-dephasing witnesses.
+(vi) Non-Tautological Operational Discriminator and Honest Demarcation: We prove a
+competitor-drop discriminator separating active shared-budget saturation from passive
+local SNR degradation at constant initial SNR, and we maintain strict demarcation between
+proved mathematical theorems, synthetic/neuromorphic benchmarks, and unverified biological hypotheses (making no claims regarding phenomenological consciousness, quantum
+coherence in brains, or empirical neuroscience data).
+All 57 headline algebraic, Markov, capacity, KKT, encoding-duality, and regime-separation theorems are machine-checked in standalone zero-Mathlib Lean 4.36.0 (-DwarningAsError=true,
+0 sorry, 0 warnings, 0 native_decide, axioms strictly within [propext, Classical.choice,
+Quot.sound]), paired with an AST-audited zero-float exact Fraction/SymPy verification suite
+(7/7 suites, 8/8 pytest -W error) in public MIT repository https://github.com/lluiser
+iksson/maintenance-constraint-availability-v2 (tag v1.0.0).
+
+1
+
+Introduction, Literature Positioning, and Resolution of v1 Defects
+
+Resource constraints are routinely invoked across bounded rationality [26], computational-level
+cognitive modeling [19, 18], neural energy accounting [17, 1], and active inference [12, 22]. Yet
+generic appeals to “finite resources” frequently conflate two physically and dynamically distinct
+quantities: the one-shot work required to compute or load an internal representation, and the
+sustained maintenance power required to hold a coarse-grained state feature within functional
+error tolerance ε over a downstream readout horizon T against uncontrolled noise, leakage, and
+cross-talk.
+The archived first version (v1) of ARR-2025-4MV7NKFB2G9KXV82 articulated this loading-vs.holding intuition as a verbal bridge from maintainability to functional cognitive availability [4, 8],
+while explicitly disclaiming phenomenological consciousness [5, 6] and quantum-brain hypotheses.
+However, frontier-model assessments of v1 identified three decisive material objections and several
+structural weaknesses: (1) v1 contained zero original theorems, proofs, or code, relying entirely on
+an imported quantum-coherence inequality from companion preprints [9, 10, 11] whose incremental
+term vanishes for classical substrates and whose thermodynamic scale (kB T ) sits many orders of
+magnitude below neural or CMOS budgets; (2) the “operational cut” omitted tolerance ε, holding
+horizon T , resting baseline power, and multi-feature coupling, while the penalized active-inference
+objective wrote Pmaint (q, π) directly on abstract beliefs without a belief-to-substrate encoding
+map or dimensional consistency; and (3) v1 Section 4.5 and Appendix A.1 falsely equated the
+free-baseline regime (stationary coarse-grained populations) with passive stability (vanishing feature
+loss rate). Table 1 maps every v1 defect to its exact mathematical resolution in v2.
+Literature positioning. This revision integrates four established bodies of research that v1
+either omitted or mischaracterized:
+1. Classical stochastic thermodynamics and feedback control: Sustained nonequilibrium steady
+states (NESS) incur housekeeping dissipation [14, 25], constrained by thermodynamic uncertainty relations (TUR) [3, 15] and information-thermodynamic feedback bounds [16, 24, 23].
+Section 2 derives a directly computable coarse-grained lower bound tied explicitly to block
+occupancy p = 1 − ε, equilibrium prior πB , and Markov spectral gap γgap , complementing
+microstate NESS and TUR bounds.
+2. Neural metabolic budgets (correcting v1 Section 6): Contrary to v1’s oversimplified claim
+2
+
+Table 1: Complete audit mapping every v1 material objection and secondary weakness to its exact
+v2 resolution and machine-checked Lean 4.36.0 certification.
+v1 Defect / Objection
+
+v2 Mathematical Resolution
+
+MO1:
+No classical Self-contained classical coarseproof of P3; quantum- grained Hellinger/Poincaré power
+coherence
+crutch; floor (Thm. 2.3) + 4-strongmicrostate-only gap
+convexity KL floors (Thm. 2.5)
+Scale gap (kB T vs. neu- Explicit Tier I (kB T ) vs. Tier II
+ral/CMOS budgets)
+(Eop ≥ kB T ln 2) separation
++ non-reversible flux bound
+(Prop. 2.6)
+MO2a: Underspecified Exact (ε, T, Pavail , Pbase , C) cut,
+cut (no ε, T , baseline, or superadditivity
+(Thm.
+3.2),
+multi-feature coupling) quadratic ceiling (Thm. 3.3), T ⋆
+& exit time (Thm. 3.4), KKT
+water-filling (Thm. 4.1)
+MO2b:
+Ill-posed Explicit encoding map Φ, nonPmaint (q, π); unit mis- invariance obstruction & dimenmatch;
+penalty vs. sional invariance (Thm. 5.2), polbudget conflation
+icy switch & discrete duality gap
+∆ = 3/2 (Thm. 5.3)
+MO3: False conflation Explicit retraction + Four-Regime
+of free-baseline and pas- Separation Theorem (Thm. 6.1)
+sive stability (v1 §4.5)
+with exact 4-state classical &
+qubit witnesses
+Qualitative predictions; Competitor-drop discriminator
+SNR confound; litera- (Thm. 7.1), accurate Attwell–
+ture & provenance gaps Laughlin/TUR/working-memory
+citations, all refs cited, canonical
+AIRR URLs, clean v2 labeling
+
+Section & Lean 4 Certificate
+Sec.
+2;
+coarse_grained_hellinger_
+maintenance_floor, strong_convexity_
+discrete_pinsker_floor
+Sec. 2;
+two_tier_engineering_floor,
+nonreversible_flux_maintenance_bound
+Sec.
+3–4;
+coupled_maintenance_
+additive_cut_
+superadditivity,
+refutation_witness,
+kkt_global_
+waterfilling_optimality
+Sec.
+5;
+encoding_non_invariance_
+obstruction, dimensional_calibration_
+discrete_pareto_
+invariance,
+nonconvex_duality_gap_witness
+Sec. 6; regime_TF_refutes_v1_sec45_
+classical_4state,
+four_regime_
+separation_theorem
+Sec. 1, 7, 8;
+competitor_drop
+
+kkt_discriminator_
+
+that metabolic-budget studies treat only signaling energy, Attwell and Laughlin [1] explicitly
+partition cortical grey-matter ATP expenditure into both resting/housekeeping maintenance
+(Na+ /K+ ATPase countering resting ion leak, roughly 13% in rodent cortex and up to ∼ 50% in
+lower-firing human cortex) and active signaling (action potentials, postsynaptic receptors, and
+transmitter recycling), building on [17]. Our model directly incorporates a dedicated resting
+housekeeping floor Pbase alongside task-specific feature maintenance Phold (S) (Section 3).
+3. Working memory persistence vs. activity-silent storage: Synaptic facilitation accounts of
+“activity-silent” working memory [20, 27] provide concrete biological candidates for low-holdingpower or near-passively-stable regimes contrasted with metabolically expensive persistent-firing
+attractors. We treat these strictly as external empirical analogies (Section 7), not proved
+biological identifications.
+4. Resource-rationality, complexity-penalized control, and functional availability: Informationtheoretic control costs appear in thermodynamic bounded rationality [21], reward–complexity
+trade-offs [13], and variational active inference [12, 22]. Here we isolate physical holding
+power via an explicit belief-to-substrate encoding map Φ, showing why abstract KL complexity
+penalties cannot substitute for substrate-level maintenance budgets (Theorem 5.2). Throughout,
+“availability” denotes functional downstream usability [4, 2, 8, 7], explicitly distinguished from
+both phenomenal consciousness [5, 6] and integrated-information measures of phenomenal
+experience [28].
+
+3
+
+2
+
+Classical Substrate-General Maintenance Power Lower Bounds
+
+We first replace v1’s imported quantum anchor with a completely self-contained classical stochasticcontrol derivation that applies directly to coarse-grained functional manifolds on arbitrary finitestate reversible Markov substrates.
+Definition 2.1 (Finite Markov Substrate and Coarse-Grained Functional Manifold). A finite
+reversible Markov substrate is a triple (X , Q, π) where X = {1, . . . , n} is a finite microstate
+P
+space, Q = (Qij )i,j∈X is a continuous-time Markov generator (Qij ≥ 0 for i =
+̸ j, j Qij = 0),
+and π ∈ ∆(X ) is a strictly positive stationary distribution (πi > 0) satisfying detailed balance
+πi Qij = πj Qji for all i, j ∈ X . The Dirichlet form of u, v : X → R is
+E(u, v) :=
+
+1 X
+πi Qij (ui − uj )(vi − vj ),
+2 i,j∈X
+
+(1)
+
+and the spectral gap is γgap := inf{E(u, u)/Varπ (u) : Varπ (u) > 0} ≥ 0, where Varπ (u) :=
+P
+P
+2
+2
+i πi ui − ( i πi ui ) . A coarse-grained functional feature is a surjection f : X → Y with macrostate
+−1
+blocks By := f (y). For a target value y ⋆ ∈ Y (writing B := By⋆ and πB := π(B) ∈ (0, 1)) and
+error tolerance ε ∈ [0, 1 − πB ), the functional availability manifold is
+Kε (B) := µ ∈ ∆(X ) : µ(B) ≥ 1 − ε .
+
+
+(2)
+
+Under uncontrolled relaxation µ̇t = µt Q, the instantaneous non-equilibrium free-energy dissipation (entropy production) rate of any strictly positive state µ ∈ ∆(X ) with density ρi := µi /πi
+is
+1 X
+ρi
+d
+=
+πi Qij (ρi − ρj ) ln
+≥ 0.
+(3)
+σ(µ) := − DKL (µt ∥π)
+dt
+2 i,j∈X
+ρj
+t=0
+Sustaining a stationary distribution µ (or compensating instantaneous relaxation at bath temperature T > 0) requires thermodynamic maintenance power Pthermo (µ) ≥ kB T σ(µ) [25, 9]. The next
+√
+lemma provides the exact algebraic bridge from σ(µ) to the Dirichlet form of ρ.
+Lemma 2.2 (Log–Hellinger Inequality and Monotone Maclaurin Lower Bracket). For all a, b > 0,
+(a − b) ln
+
+√ 2
+√
+a
+≥ 4 a− b ,
+b
+
+(4)
+
+with equality if and only if a = b. Moreover, for u = a/b ≥ 1 and t = (u − 1)/(u + 1) ∈ [0, 1),
+P
+t2k+1
+every finite Maclaurin partial sum LM (t) := 2 M
+k=0 2k+1 (M ∈ N) increases monotonically to
+ln u = 2 atanh(t) and satisfies the purely rational bound
+p
+
+(u2 − 1) · 2LM
+
+
+
+u−1
+u+1
+
+
+
+≥ 4(u − 1)2 .
+
+(5)
+
+Proof. By symmetry in (a, b) assume a ≥ b > 0 and set u := a/b ≥ 1, t := (u − 1)/(u + 1) ∈ [0, 1).
+P
+t2k+1
+Since u = (1 + t)/(1 − t), we have ln u = 2 atanh(t) = 2 ∞
+k=0 2k+1 . Every summand is nonnegative,
+so LM (t) is nondecreasing in M and LM (t) ≥ L0 (t) = 2t = 2(u − 1)/(u + 1). Multiplying by
+2(u2 − 1) = 2(u − 1)(u + 1) ≥ 0 gives (u2 − 1) · 2LM (t) ≥ 4(u − 1)2 ; letting M → ∞ yields
+(u2 − 1) ln(u2 ) ≥ 4(u − 1)2 , and multiplying by b > 0 gives (4). Equality holds iff t = 0, i.e.,
+a = b.
+p
+
+Theorem 2.3 (Universal Classical Coarse-Grained Maintenance Power Floor). Let (X , Q, π) be
+a finite reversible Markov substrate with spectral gap γgap > 0 at temperature T > 0, and let
+B ⊂ X be any coarse-grained feature block with 0 < πB < 1. For every strictly positive microstate
+
+4
+
+µ ∈ Kε (B) with coarse occupancy p := µ(B) ≥ 1 − ε > πB , the instantaneous entropy production
+rate and thermodynamic maintenance power obey
+
+
+Pthermo (µ) ≥ kB T σ(µ) ≥ 4kB T γgap 1 − F (f# µ, f# π)2
+≥ 4kB T γgap
+
+q
+
+p(1 − πB ) −
+
+q
+
+
+
+(1 − p)πB
+
+2
+
+≥ 4kB T γgap (p − πB )2 > 0,
+
+(6)
+
+P √
+
+where F (ν, τ ) := x νx τx is the Bhattacharyya affinity and f# µ denotes the coarse-grained
+distribution on Y.
+p
+√
+Proof. Set si := ρi = µi /πi . Applying Lemma 2.2 termwise to (3) yields σ(µ) ≥ 4E(s, s). By
+definition of γgap ,
+
+
+µi
+E(s, s) ≥ γgap Varπ (s) = γgap 
+πi −
+πi
+i∈X
+X
+
+X
+
+r
+
+πi
+
+i∈X
+
+µi
+πi
+
+!2 
+
+ = γgap 1 − F (µ, π)2 .
+
+q
+P
+√
+For every coarse block By = f −1 (y), Cauchy–Schwarz gives i∈By µi πi ≤ µ(By )π(By ), hence
+F
+F (µ, π) ≤ F (f# µ, f# π). Applying Cauchy–Schwarz again to the complement B c = y̸=y⋆ By
+yields
+q
+√
+F (f# µ, f# π) ≤ pπB + (1 − p)(1 − πB ).
+
+Squaring and applying the Brahmagupta–Fibonacci identity
+√
+
+pπB +
+
+q
+
+(1 − p)(1 − πB )
+
+2
+
++
+
+q
+
+p(1 − πB ) −
+
+gives 1 − F (µ, π)2 ≥ ( p(1 − πB ) −
+p
+
+p − πB =
+
+q
+
+q
+
+(1 − p)πB
+
+2
+
+= p + (1 − p) πB + (1 − πB ) = 1
+
+
+
+
+(1 − p)πB )2 . Finally, factoring
+
+p
+
+p(1 − πB ) −
+
+q
+
+(1 − p)πB
+
+ q
+
+p(1 − πB ) +
+
+q
+
+(1 − p)πB
+
+
+
+p
+p
+p
+√
+and
+p(1 − πB ) + (1 − p)πB )2 = 1 − ( pπB − (1 − p)(1 − πB ))2 ≤ 1 proves
+p noting ( p
+( p(1 − πB ) − (1 − p)πB )2 ≥ (p − πB )2 > 0. Multiplying by 4kB T γgap completes the proof.
+
+Example 2.4 (Exact 4-State Reversible Benchmark). Consider X = {0, 1, 2, 3} with uniform
+πi = 1/4, symmetric off-diagonal jump rate Qij = 1/4 (i ̸= j, Qii = −3/4), and blocks B1 = {0, 1},
+B2 = {2, 3} (πB1 = 1/2). The eigenvalues of −Q are {0, 1, 1, 1}, so γgap = 1. For microstate
+µ = (1/2, 1/4, 1/8, 1/8) (p = µ(B1 ) = 3/4), direct symbolic evaluation yields σ(µ) = 12 ln 2 ≈ 0.3466,
+√
+p
+p
+strictly dominating both the exact coarse-grained Hellinger floor 4 · 1 · ( 3/8 − 1/8)2 = 2 − 3 ≈
+0.2679 and the rational margin floor 4 · 1 · (3/4 − 1/2)2 = 1/4 = 0.25 (certified zero-float in Suite 1
+of src/exact_verify.py).
+For any lumped two-state reversible channel (or coarse-grained macro-transition with contraction
+factor λ ∈ (0, 1] per step ∆t, so p′ = (1 − λ)p + λπB ), we obtain an even sharper convex-analytic
+floor in both discrete and continuous time.
+Theorem 2.5 (4-Strong-Convexity Binary-KL Dissipation Floors). Let g(p) := dKL (p∥πB ) =
+1
+p ln(p/πB ) + (1 − p) ln((1 − p)/(1 − πB )) on (0, 1) with πB ∈ (0, 1). Then g ′′ (p) = p(1−p)
+≥ 4, so g
+is 4-strongly convex on [0, 1]. Consequently:
+(i) Discrete-time step: Under p′ = (1 − λ)p + λπB with λ ∈ [0, 1],
+∆D2 (p, λ, πB ) := g(p)−g(p′ ) ≥ λ dKL (p∥πB )+2λ(1−λ)(p−πB )2 ≥ 2λ(2−λ)(p−πB )2 . (7)
+(ii) Continuous-time rate (λ = γ ∆t, ∆t → 0+ ):
+Ḋ2 (p, γ, πB ) := γ(p − πB ) ln
+
+p(1 − πB )
+≥ γ dKL (p∥πB ) + 2γ(p − πB )2 ≥ 4γ(p − πB )2 . (8)
+πB (1 − p)
+5
+
+(a) Classical Coarse-Grained Dissipation Floors
+Exact KL rate Ḋ2(p)/γ
+Hellinger floor 4(√ p(1 − πB) − √ (1 − p)πB )2
+Rational floor 4(p − πB)2
+
+3.5
+3.0
+2.5
+2.0
+1.5
+1.0
+0.5
+0.0
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+
+0.6
+
+0.7
+
+Exact margin (1 − λ)n(p0 − πB)
+Bernoulli envelope (p0 − πB)/(1 + n 1 −λ λ )
+Readout threshold mε = 1 − ε − πB
+
+0.7
+
+Availability margin pn − πB
+
+Normalized dissipation rate σ/γ
+
+4.0
+
+(b) Discrete-Time Decay and Exit-Time Certificate
+
+0.8
+
+Target block occupancy p = 1 − ε (πB = 1/5)
+
+0.6
+
+0.4
+0.3
+
+Nexit = 3
+
+0.2
+0.1
+0.0
+
+0.9
+
+Ncert = 4
+
+0.5
+
+0
+
+2
+
+4
+
+6
+
+8
+
+Unmaintained discrete steps n (λ = 1/5)
+
+10
+
+Figure 1: (a) Classicalp
+coarse-grainedpbinary-KL dissipation rate Ḋ2 (p)/γ compared against the
+exact Hellinger floor 4( p(1 − πB ) − (1 − p)πB )2 (Theorem 2.3) and rational margin floor 4(p −
+πB )2 (Theorem 2.5) at πB = 1/5. (b) Discrete-time unmaintained geometric decay (1−λ)n (p0 −πB )
+versus the Bernoulli rational upper envelope (Theorem 3.4(ii)), certifying exit from Kε by Ncert = 4
+(Nexit = 3) at λ = 1/5.
+Both rational constants 2λ(2 − λ) and 4γ are asymptotically sharp as p → πB = 1/2.
+1
+Proof. Define h(p) := g(p) − 2(p − πB )2 . Then h(πB ) = h′ (πB ) = 0 and h′′ (p) = p(1−p)
+−4 =
+(2p−1)2
+p(1−p)
+
+≥ 0 for all p ∈ (0, 1), so h is convex and nonnegative (yielding Pinsker’s inequality
+g(p) ≥ 2(p − πB )2 ). By convexity of h, h((1 − λ)p + λπB ) ≤ (1 − λ)h(p) + λh(πB ) = (1 − λ)h(p),
+which rearranges algebraically to
+g(p) − g(p′ ) ≥ λg(p) + 2 (1 − λ) − (1 − λ)2 (p − πB )2 = λg(p) + 2λ(1 − λ)(p − πB )2 .
+
+
+Substituting g(p) ≥ 2(p − πB )2 yields ∆D2 ≥ 2λ(2 − λ)(p − πB )2 . Similarly, convexity of h gives
+0 = h(πB ) ≥ h(p) + h′ (p)(πB − p), i.e. (p − πB )g ′ (p) ≥ g(p) + 2(p − πB )2 ≥ 4(p − πB )2 ; multiplying
+by γ ≥ 0 proves (ii). Expanding around πB = 1/2 gives g(1/2 + δ) = 2δ 2 + O(δ 4 ), confirming exact
+leading-order sharpness.
+Proposition 2.6 (Two-Tier Physical vs. Engineering Scale Separation and Non-Reversible Flux
+Bound). To eliminate the scale gap identified in v1:
+(i) Tier I vs. Tier II hierarchy: Every substrate obeys the universal thermodynamic floor
+Pthermo ≥ kB T σ (Tier I, where kB T ≈ 4.28 × 10−21 J at 310 K). Practical digital, neuromorphic, and biological substrates operate at a technology-specific energy-per-restoration-unit
+scale Eop ≥ kB T ln 2 (Tier II: e.g., CMOS SRAM refresh Eop ∼ 10−15 J > 105 kB T ln 2;
+cortical synaptic/ATP signaling Eop ∼ 10−13 J > 107 kB T ln 2 [1]), yielding operational holding
+power Pop = Eop Rmaint ≥ (kB T ln 2) Rmaint .
+(ii) Non-reversible outward-flux bound: For any (possibly non-reversible) finite Markov generator
+P
+d
+Q, maintaining dt
+µt (B) ≥ 0 against outward flux Jout (µ; B) := i∈B,j ∈B
+/ µi Qij and inward
+P
+flux Jin (µ; B) := i∈B,j∈B
+µ
+Q
+requires
+control
+restoration
+flux
+J
+i ij
+ctrl ≥ Jout − Jin , hence
+/
+Pop ≥ Eop max(0, Jout − Jin ).
+
+3
+
+Multi-Feature Operational Cut, Cross-Talk, and Capacity Collapse
+
+To remedy v1 Section 3.2’s underspecified single-feature cut, we formalize concurrent maintenance
+over a finite feature library F = {1, . . . , M } with explicit tolerances, holding horizons, resting
+6
+
+housekeeping power, and shared-substrate cross-talk.
+Definition 3.1 ((ε, T, Pavail , Pbase , C)-Operational Feasibility Cut). Each feature k ∈ F is specified
+by an intrinsic decay rate γk ≥ 0 (s−1 ), baseline prior πk ∈ (0, 1), one-shot loading work Wkload ≥ 0
+(J), error tolerance εk ∈ (0, 1 − πk ), required readout horizon Tk > 0 (s), and unit-rate holding cost
+ck (εk ) ≥ 0 (J, so ck γk has units of Watts J s−1 ). Pairwise interference on the shared substrate is
+modeled by a nonnegative cross-talk matrix C = (Ckj )k,j∈F (s−1 , Ckk = 0). When subset S ⊆ F
+P
+is concurrently held, feature k ∈ S experiences effective decay rate γkeff (S) := γk + j∈S Ckj , and
+total active holding power is
+Phold (S) :=
+
+X
+
+
+
+ck γk +
+
+X
+
+Ckj
+
+
+
+[W].
+
+(9)
+
+j∈S
+
+k∈S
+
+Given resting housekeeping power Pbase ≥ 0 and total power budget Pavail ≥ 0, let Bnet :=
+max(0, Pavail −Pbase ). A subset S ⊆ F lies inside the multi-feature operational cut if Phold (S) ≤ Bnet ,
+and its total energy expenditure over horizon T = maxk∈S Tk is
+Etot (S; T ) :=
+
+X
+
+Wkload + T Pbase + Phold (S)
+
+
+
+[J].
+
+(10)
+
+k∈S
+
+Theorem 3.2 (Superadditivity of Coupled Maintenance Power and Refutation of Naive Additive
+Cuts).
+(i) For any disjoint subsets S1 , S2 ⊆ F with ck ≥ 0 and Ckj ≥ 0,
+Phold (S1 ∪S2 ) = Phold (S1 )+Phold (S2 )+
+
+X X
+
+ck Ckj +cj Cjk
+
+
+
+≥ Phold (S1 )+Phold (S2 ). (11)
+
+k∈S1 j∈S2
+
+(ii) Refutation of naive additive cuts: For M = 2 with c = (1, 1), γ = (2, 2), C12 = C21 = 3, and
+Bnet = 6, each singleton costs Phold ({1}) = Phold ({2}) = 2 < Bnet /2 = 3 (so naive additive
+budgeting predicts strict feasibility with slack 6 − 4 = 2), yet Phold ({1, 2}) = 10 > Bnet = 6 is
+strictly infeasible.
+Proof. Splitting the outer and inner sums of (9) over S1 ⊔ S2 separates the two intra-set holding
+P
+P
+powers from the cross-terms k∈S1 ,j∈S2 ck Ckj + k∈S2 ,j∈S1 ck Ckj ; relabeling (k, j) 7→ (j, k) in the
+second sum yields the exact identity, and nonnegativity of ck , Ckj gives superadditivity. Direct
+substitution verifies (ii).
+Theorem 3.3 (Homogeneous Quadratic Capacity Ceiling and Uniform Overload Collapse).
+Consider m ∈ N symmetric features with c > 0, γ > 0, and uniform pairwise cross-talk κ > 0
+(Ckj = κ for k ̸= j). Then:
+(i) Psym (m) := c m γ + κ(m − 1) = cκm2 + c(γ − κ)m, with strictly linearly growing marginal
+cost Psym (m + 1) − Psym (m) = c(γ + 2κm).
+
+
+2
+(ii) Whenever γ ≥ κ, every
+p feasible cardinality satisfies the sublinear square-root ceiling cκm ≤
+Bnet (i.e. mmax ≤ Bnet /(cκ)), strictly slower than naive linear capacity ⌊Bnet /(cγ)⌋.
+
+(iii) Uniform overload collapse: Under continuous-time availability dynamics ȧk = uk (1−ak )−γeff ak
+(steady state a(u) = u/(u + γeff ), strictly increasing in u ≥ 0), if m > mmax features share
+Bnet < m Preq uniformly, each receives rate u = Bnet /(mc) < Preq /c, forcing every feature’s
+steady-state availability strictly below target: a(Bnet /(mc)) < a(Preq /c).
+Proof. Expanding cm(γ + κ(m − 1)) yields (i). If γ ≥ κ and m ≥ 0, then c(γ − κ)m ≥ 0, so cκm2 ≤
+Psym (m) ≤ Bnet , proving (ii). For (iii), a(u2 ) − a(u1 ) = γeff (u2 − u1 )/((u1 + γeff )(u2 + γeff )) > 0
+for 0 ≤ u1 < u2 , and Bnet < mPreq implies Bnet /(mc) < Preq /c.
+Theorem 3.4 (Loading-vs.-Holding Crossover Horizon and Discrete-Time Exit Certificate).
+7
+
+(b) Exact Loading-vs-Holding Crossover T
+
+(a) Sublinear Coupled Capacity Ceiling
+Naive additive (κ = 0): ⌊B/(cγ)⌋
+Exact coupled (κ = 1/2): mmax (B)
+Ceiling √ B/(cκ) (Thm. 2.2)
+Overload collapse zone
+
+40
+
+Total energy Etot(T) = W load + TPhold
+
+Max maintainable features mmax
+
+50
+
+30
+20
+10
+0
+
+0
+
+20
+
+40
+
+60
+
+80
+
+Net active maintenance budget Bnet (c = 1, γ = 2)
+
+25
+
+Holding-dominated
+(B cheaper)
+
+20
+15
+10
+
+T = WPAB PWBA = 2
+−
+−
+
+⋆
+
+5
+0
+
+100
+
+Loading-dominated
+(A cheaper)
+
+⋆
+
+Encoding A: cheap load (WA = 1), high hold (PA = 5)
+Encoding B: costly load (WB = 7), low hold (PB = 2)
+
+0
+
+1
+
+2
+
+3
+
+4
+
+Required readout latency / holding horizon T
+
+5
+
+Figure 2: (a) Sublinear coupled capacity mmax (Bnet ) (κ = 1/2) versus naive additive linear
+capacity (κ = 0) for c = 1, γ = 2, shading the overload collapse zone where additive cuts falsely
+predict feasibility (Theorem 3.3). (b) Loading-vs.-holding total energy Etot (T ) for Encoding A
+(WA = 1, PA = 5) and Encoding B (WB = 7, PB = 2), displaying the exact crossover T ⋆ = 2
+(Theorem 3.4(i)).
+(i) Exact loading-vs.-holding crossover: Compare two functionally equivalent encodings A (WAload <
+WBload , PA > PB ) and B (WBload > WAload , PB < PA ). Encoding B strictly dominates A in
+total horizon energy Etot if and only if
+T > T ⋆ :=
+
+WBload − WAload
+> 0.
+PA − PB
+
+(12)
+
+(ii) Discrete-time geometric decay and Bernoulli rational exit bound: Under unmaintained binary
+relaxation pn+1 = (1 − λ)pn + λπB with λ ∈ (0, 1), starting at p0 > 1 − ε > πB (margins
+m0 := p0 − πB > mε := 1 − ε − πB > 0), we have pn − πB = (1 − λ)n m0 . Moreover, for every
+integer horizon N satisfying
+
+
+1 − λ m0
+N >
+−1 ,
+(13)
+λ
+mε
+unmaintained occupancy strictly exits the availability manifold (pN < 1 − ε).
+Proof. Part (i) rearranges WBload + T PB < WAload + T PA ⇐⇒ WBload − WAload < T (PA − PB ) and
+divides by PA − PB > 0. For (ii), induction gives pn − πB = (1 − λ)n m0 . Set d := λ/(1 − λ) > 0, so
+(1 − λ)(1 + d) = 1. By Bernoulli’s inequality, (1 + d)N ≥ 1 + N d. Condition (13) states m0 /mε <
+1 + N d ≤ (1 + d)N , hence (1 − λ)N m0 < (1 − λ)N (1 + d)N mε = mε , proving pN − πB < mε .
+
+4
+
+Exact KKT Water-Filling Pareto Frontier and Sharp Availability
+Extinction
+
+Beyond binary feasibility cuts, finite-budget agents allocate continuous maintenance power Pk =
+ck uk across heterogeneous features of varying task utility wk > 0 and fragility γk > 0. We
+now prove that optimal resource allocation induces a hard, sharp phase boundary separating
+active features from identically extinct features—giving an exact mathematical theorem for the
+maintenance-feasibility bias.
+k
+Consider the continuous-time steady-state availability ak (uk ) := uku+γ
+∈ [0, 1) (exact stationary
+k
+solution of ȧk = uk (1 − ak ) − γk ak ) and the resource-allocation program
+M
+X
+
+uk
+V (Bnet ) := max
+wk
+M
+u
+u∈R≥0 k=1
+k + γk
+⋆
+
+subject to
+
+M
+X
+k=1
+
+8
+
+ck uk ≤ Bnet ,
+
+(14)
+
+k
+with wk , ck , γk > 0 and Bnet > 0. Define each feature’s maintenance-efficiency index ρk := cw
+k γk
+−1
+(W ) and order features so that ρ1 ≥ ρ2 ≥ · · · ≥ ρM > 0.
+
+Theorem 4.1 (Global Optimality of KKT Water-Filling and Piecewise-Rational Pareto Frontier).
+Define the critical entry budgets Bcrit (1) := 0 and, for r ∈ {2, . . . , M },
+Bcrit (r) :=
+
+r−1
+X
+
+r
+
+cj γj
+
+j=1
+
+ρj
+−1 ,
+ρr
+
+
+(15)
+
+with Bcrit (M + 1) := +∞. For any Bnet ∈ (Bcrit (r), Bcrit (r + 1)] (r ∈ {1, . . . , M }), let A :=
+√
+{1, . . . , r} be the active set, set rj := wj cj γj , and define the unique shadow price µ⋆ (Bnet ) > 0
+via
+Pr
+q
+j=1 rj
+P
+µ⋆ (Bnet ) :=
+.
+(16)
+Bnet + rj=1 cj γj
+Then:
+(i) Exact water-filling allocation and sharp cutoff: The unique global maximizer u⋆ of (14) is
+s
+
+rk
+u⋆k = max 0, √ ⋆ − γk ,
+ck µ
+
+
+
+
+a⋆k = max
+
+0, 1 −
+
+ck γk µ⋆
+wk
+
+!
+
+(17)
+
+.
+
+In particular, u⋆k > 0 iff ρk > µ⋆ (Bnet ) (k ∈ A), while every feature with ρk ≤ µ⋆ (Bnet )
+(k ∈
+/ A) receives identically zero maintenance power and suffers complete availability extinction
+⋆
+(uk = 0, a⋆k = 0).
+(ii) Closed-form concave Pareto frontier: The optimal value equals
+V ⋆ (Bnet ) =
+
+r
+X
+
+2
+√
+r
+j=1 wj cj γj
+P
+,
+Bnet + rj=1 cj γj
+
+P
+
+wj −
+
+j=1
+
+(18)
+
+⋆
+
+2
+
+dV
+d V
+satisfying the exact envelope identity dB
+= µ⋆ (Bnet ) > 0 and strict concavity dB
+2
+net
+
+−B
+
+net +
+
+2µ⋆
+P
+
+c γ
+j≤r j j
+
+⋆
+
+net
+
+< 0 on each phase interval.
+
+=
+
+Proof. We certify global optimality purely algebraically (zero calculus, matching our Lean 4 proof).
+√
+Set sk := rk µ⋆ so s2k = wk ck γk µ⋆ . Active features (k ∈ A): By definition of Bcrit (r) < Bnet ,
+√ ⋆ √
+√
+µ < ρr ≤ ρk , so u⋆k = sk /(ck µ⋆ ) − γk > 0. For any uk ≥ 0, rewrite
+wk
+
+uk
+− µ⋆ ck uk = wk + µ⋆ ck γk −
+uk + γk
+
+
+
+wk γ k
++ µ⋆ ck (uk + γk ) .
+uk + γk
+
+
+Since both terms in parentheses are positive with product wk ck γk µ⋆ = s2k , AM–GM yields
+wk γk
+⋆
+⋆
+/ A): Since
+uk +γk + µ ck (uk + γk ) ≥ 2sk , with equality iff uk = uk . Inactive features (k ∈
+⋆
+⋆
+Bnet ≤ Bcrit (r + 1), ρk ≤ µ , i.e. wk ≤ µ ck γk . Hence for every uk ≥ 0,
+uk µ⋆ ck (uk + γk ) − wk
+uk
+wk
+− µ⋆ ck uk = −
+uk + γk
+uk + γk
+
+
+
+≤ 0,
+
+⋆
+with equality at u⋆k = 0. Summing over k = 1, . . . , M and using budget saturation M
+k=1 ck uk =
+√ ⋆
+Pr
+P
+⋆
+together with k ck uk ≤ Bnet gives V (u) ≤ V (u ) for every feasible
+j=1 (rj / µ − cj γj ) = Bnet √
+P
+u ≥ 0. Substituting a⋆j = 1 − µ⋆ rj /wj into j≤r wj a⋆j immediately yields (18).
+
+P
+
+Corollary 4.2 (Formal Maintenance-Feasibility Bias and High-Weight Fragile Extinction). A
+feature with strictly higher task utility wk can be driven to identically zero optimal availability
+whenever its fragility γk lowers ρk = wk /(ck γk ) below µ⋆ (Bnet ):
+9
+
+(a) Exact KKT Water-Filling & Sharp Cutoffs
+B4 = 6 (k = 4 enters)
+
+B3
+
+0.8
+
+Target feature availability a1⋆
+
+Optimal availability ak⋆ (Bnet)
+
+B2
+
+(b) Active Saturation vs. Passive SNR (Thm. 6.1)
+
+0.6
+0.4
+k = 1 (w = 16, γ = 1, ρ = 16)
+
+0.2
+
+k = 2 (w = 9, γ = 1, ρ = 9)
+k = 3 (w = 4, γ = 1, ρ = 4)
+
+k = 4 (w = 16, γ = 16, ρ = 1)
+
+0.0
+0
+
+2
+
+4
+
+6
+
+8
+
+10
+
+Net active maintenance budget Bnet
+
+12
+
+Solo target (w1 = 4, γ1 = 1) / Passive SNR
+With competitor (w0 = 16, γ0 = 1)
+Shared-budget availability drop
+
+0.8
+0.6
+0.4
+0.2
+
+At B = 2: 23 → 14
+
+Complete drop
+(a1⋆ = 0)
+
+0.0
+14
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+Shared net budget Bnet (fixed local noise γ1 = 1)
+
+6
+
+Figure 3: (a) Exact 4-feature KKT water-filling availability curves a⋆k (Bnet ) for w = (16, 9, 4, 16),
+γ = (1, 1, 1, 16), showing sharp rational phase-transition thresholds Bcrit = 1/3, 3/2, 6 and complete extinction of high-weight fragile Feature 4 for Bnet ≤ 6 (Theorem 4.1, Corollary 4.2).
+(b) Competitor-drop discriminator (Theorem 7.1): at fixed local noise γ1 = 1, adding a higherefficiency competitor depresses a⋆1 from 2/3 to 1/4 at Bnet = 2 and to 0 for Bnet ≤ 1.
+(i) Exact 2-feature witness (Lean-certified): With w = (4, 9), c = (1, 1), γ = (1, 9) (ρ1 = 4, ρ2 = 1)
+and Bnet = 1/2, Feature 2 has strictly larger task weight (w2 = 9 > 4 = w1 ) yet at µ⋆ = 16/9 >
+ρ2 = 1 the unique global optimum is u⋆ = (1/2, 0) (a⋆1 = 1/3, a⋆2 = 0, V ⋆ = 4/3).
+(ii) Exact 4-feature phase table: For w = (16, 9, 4, 16), c = (1, 1, 1, 1), γ = (1, 1, 1, 16) (ρ =
+(16, 9, 4, 1)), the critical entry budgets are Bcrit = (0, 1/3, 3/2, 6). Feature 4 carries the
+maximum task weight (w4 = 16), yet remains identically extinct (a⋆4 = 0) across the entire
+budget interval Bnet ∈ [0, 6] (Figure 3(a); verified zero-float in Suite 5).
+
+5
+
+Encoding-Map Active Inference, Dimensional Calibration, and
+Discrete Duality Gaps
+
+Referees of v1 rightly objected that writing Eπ [Fvar (q)] + λPmaint (q, π) directly on abstract variational beliefs (q, π) is both mathematically ill-posed (because distinct physical implementations of
+the same belief incur different holding powers) and dimensionally inconsistent (adding dimensionless
+nats to Watts or heterogeneous effort proxies). We resolve both issues completely.
+Definition 5.1 (Belief-to-Substrate Encoding Map and Calibrated Variational Objective). Let
+Q ⊆ ∆(S) be a space of recognition beliefs over latent variables S, Π a policy set, and Msub the
+space of physical substrate states on (X , Q, π). A belief-to-substrate encoding map is an explicit
+map Φ : Q × Π → Msub assigning each belief–policy pair a physical implementation µ = Φ(q, π)
+with well-defined maintenance power Pmaint (Φ(q, π)) (W = J s−1 ). Over a decision horizon T > 0
+−1 in
+(s) with inverse-energy conversion scale βeff > 0 (J−1 , e.g. βeff = (kB T )−1 in Tier I or Eop
+Tier II) and dimensionless multiplier λ̃ ≥ 0, the dimensionally calibrated variational objective (in
+dimensionless nats) is
+JΦ (q, π; λ̃, T ) := Fvar (q, π) + λ̃ βeff T Pmaint Φ(q, π) ,
+
+
+
+
+(19)
+
+or equivalently Jλ (Φ(q, π)) := Fvar (q, π) + λPmaint (Φ(q, π)) where λ := λ̃βeff T carries explicit units
+W−1 = s J−1 . Over an admissible encoder family E, the encoding-infimum maintenance power
+⋆
+⋆
+Pmaint
+(q, π; E) := inf Φ∈E Pmaint (Φ(q, π)) is well-defined and satisfies Pmaint
+(q, π; E) ≤ Pmaint (Φ(q, π))
+for every Φ ∈ E.
+10
+
+Theorem 5.2 (Encoding Non-Invariance Obstruction and Dimensional Scale Invariance).
+(i) Encoding non-invariance obstruction: There exist two lossless encodings Φ1 , Φ2 of the identical
+belief q (Fvar (Φ1 ) = Fvar (Φ2 ) = 1/2, same macrostate occupancy p = 3/4 over prior πB = 1/2)
+implemented respectively on an active leaky register (γ = 1) and a passively protected register
+(γ = 0), such that Pmaint (Φ1 ) = 4(3/4 − 1/2)2 = 1/4 > 0 = Pmaint (Φ2 ). Hence no well-defined
+functional Pmaint (q, π) exists on abstract beliefs without specifying Φ or an encoder family E.
+(ii) Dimensional scale invariance: Under any positive rescaling of energy units by α > 0 and time
+units by τ > 0 (βeff 7→ βeff /α, T 7→ τ T , Pmaint 7→ (α/τ )Pmaint ), the calibrated objective (19) is
+strictly invariant.
+Proof. Part (i) follows directly from Theorem 2.3 for the leaky register (γ = 1) versus γ = 0 for
+the passively protected register. Part (ii) is the exact cancellation (λ̃(βeff /α)(τ T ))((α/τ )P ) =
+(λ̃βeff T )P .
+Theorem 5.3 (Revealed-Preference Monotonicity, Policy Switch, and Discrete Duality Gap). Let
+A = {ei = (Fi , Pi )} be a family of encoded policies with Fi = Fvar and Pi = Pmaint ≥ 0.
+(i) Revealed-preference monotonicity: If e(1) minimizes Jλ1 and e(2) minimizes Jλ2 with 0 ≤ λ1 <
+λ2 , then P (2) ≤ P (1) and F (1) ≤ F (2) .
+(ii) Exact policy-switch threshold: Between a fragile accurate encoding e1 and a robust encoding e2
+(P2 < P1 ), Jλ (e2 ) < Jλ (e1 ) ⇐⇒ λ > λsw := (F2 − F1 )/(P1 − P2 ). If F1 = F2 , then e2 strictly
+dominates e1 for every λ > 0 and remains feasible on B ∈ [P2 , P1 ) (formal maintenancefeasibility bias).
+(iii) Weak duality and discrete non-convex duality-gap witness: For every λ ≥ 0 and budget-feasible
+e (P ≤ B), F ≥ inf e′ ∈A Jλ (e′ ) − λB. On discrete encoding libraries, however, hard budget
+caps and linear penalties are not equivalent: for e1 = (1, 10), em = (4, 6), e2 = (5, 2) under
+hard budget B = 7, em is the unique budget-feasible global minimizer (Pm = 6 ≤ 7 < 10,
+Fm = 4 < 5), yet for every λ ≥ 0, min(Jλ (e1 ), Jλ (e2 )) < Jλ (em ) (with exact Lagrangian
+duality gap ∆ = 4 − 5/2 = 3/2).
+Proof. Adding F (1) + λ1 P (1) ≤ F (2) + λ1 P (2) and F (2) + λ2 P (2) ≤ F (1) + λ2 P (1) gives (λ2 −
+λ1 )(P (1) − P (2) ) ≥ 0, hence P (2) ≤ P (1) , and then F (2) − F (1) ≥ λ1 (P (1) − P (2) ) ≥ 0. Part (ii)
+is immediate algebra. For (iii), weak duality follows from F + λP ≥ inf Jλ and λP ≤ λB. For
+the 3-encoding witness, if λ < 1/2 then Jλ (em ) − Jλ (e1 ) = 3 − 4λ > 1 > 0; if λ ≥ 1/2 then
+Jλ (em ) − Jλ (e2 ) = 4λ − 1 ≥ 1 > 0. The dual optimum is attained at λsw = 1/2 with value
+(1 + 5) − (1/2) · 7 = 5/2 < 4, giving exact gap ∆ = 3/2.
+Corollary 5.4 (Operational Global Workspace Broadcast Latency Feasibility). In a discrete-time
+broadcast architecture [2, 8, 7] requiring Nbc steps to route a feature from local encoding to global
+m0
+report with margin mε , if Nbc > 1−λ
+λ ( mε − 1), then by Theorem 3.4(ii) no unmaintained state can
+sustain broadcast availability (pNbc < 1 − ε); active maintenance is mathematically necessary for
+access stability.
+
+6
+
+Four-Regime Separation Theorem and Explicit Retraction of
+v1 Section 4.5
+
+In v1 (Section 3.1, Section 4.5, and Appendix A.1), it was claimed that the free-baseline regime
+(stationary coarse-grained populations, where population-maintenance baseline power vanishes so
+Pextra = Pmin ) and the passive-stability limit (vanishing loss rate of the target feature) are “the same
+statement seen from two sides.” We hereby explicitly retract that claim as mathematically
+false. The two properties are logically independent: all four truth-table cells are nonempty, as
+established below.
+11
+
+Theorem 6.1 (Four-Regime Separation Theorem). Consider a coarse-grained partition B =
+d
+{B1 , B2 } of microstates with population drift ṗ := dt
+µt (B1 ) t=0 and a refined target feature h with
+uncontrolled loss rate ḣloss . Define:
+(FB) Free-Baseline : ṗ = 0,
+
+(PS) Passive Stability : ḣloss = 0.
+
+Neither (FB) ⇒ (PS) nor (PS) ⇒ (FB) holds in general. Specifically, all four regimes (FB, PS) ∈
+{T, F}2 are realized by explicit finite-dimensional witnesses on the four-state block-reversible
+chain X = {0, 1} ⊔ {2, 3} (πi = 1/4, intra-block rate γin , inter-block rate γout , population drift
+ṗ = γout (µ(B2 ) − µ(B1 )), and intra-block parity h = µ0 − µ1 with loss rate ḣloss = 2γin h):
+(1) Regime (T, T) (True Passive Stability): µ = (1/4, 1/4, 1/4, 1/4), γin = γout = 1: ṗ = 0,
+ḣloss = 0, σ(µ) = 0.
+(2) Regime (T, F) (Refutation of v1 Section 4.5):
+• Classical 4-state witness: µ = (2/5, 1/10, 1/4, 1/4), γin = γout = 1. Macrostate populations
+are stationary (µ(B1 ) = µ(B2 ) = 1/2 =⇒ ṗ = 0, exact free-baseline), yet intra-block parity
+h = 3/10 decays at rate ḣloss = 3/5 > 0 with density ratio ρ0 /ρ1 = (8/5)/(2/5) = 4 = 22
+and strictly positive entropy production σ(µ) = 53 ln 2 > 25 > 0.
+• Quantum pure-dephasing witness (matching [9]): Qubit state ρ =
+
+1/2 c 
+with c = 1/4
+c 1/2
+
+Γ
+
+under pure dephasing L(ρ) = 2ϕ (ZρZ − ρ) (Γϕ = 1) has stationary diagonal populations
+(ṗ = 0, free-baseline), yet coherence decays at rate Ċloss = 12 ln 3 > 2Γϕ C(ρ) > 4c2 = 1/4 >
+0.
+(3) Regime (F, T) (Decoupled Protected Feature on Non-Stationary Substrate): µ =
+(3/8, 3/8, 1/8, 1/8), γin = 0, γout = 1: macrostate populations drift (ṗ = −1/2 ̸= 0), yet
+intra-block parity is passively protected (ḣloss = 0).
+(4) Regime (F, F) (Generic Active Maintenance): µ = (1/2, 1/4, 1/8, 1/8), γin = γout = 1:
+ṗ = −1/2 ̸= 0 and ḣloss = 1/2 > 0.
+rational arithmetic verifies ṗ and ḣloss in all four cases. In Case (2), ρ0 = 8/5,
+Proof. Direct p
+ρ1 = 2/5, u = ρ0 /ρ1 = 2, and Lemma 2.2 (M = 0, t = 1/3) certifies σ(µ) = 14 (6/5) ln 4 = 35 ln 2 >
+1
+4 (6/5)(4/3) = 2/5 > 0. Each witness is machine-checked in MarkovMaintenanceBounds.lean.
+
+7
+
+Operational Non-Tautological Protocols, Discriminator Theorem, and Scope Limitations
+
+To address v1’s criticism that its predictions were qualitative, near-tautological, and confounded
+maintenance saturation with passive SNR loss, we specify an independent parameter-identification
+protocol and prove a quantitative discriminator theorem.
+Independent open-loop identification. On any instrumented synthetic or neuromorphic
+agent (e.g., leaky stochastic SRAM registers, analog memristive crossbars, or noisy recurrent neural
+circuits), every parameter in Sections 3–4 is measured prior to and independently of closed-loop
+task failure: (1) measure Pbase at idle rest; (2) measure one-shot loading work Wkload by integrating
+transient write power during state preparation; (3) gate active refresh OFF after loading to
+measure open-loop free-decay rate γk = τk−1 from the exponential decay of readout log-odds; and
+(4) measure closed-loop steady-state power draw Pk = ck uk above Pbase .
+Theorem 7.1 (Active Maintenance Saturation vs. Passive SNR Competitor-Drop Discriminator).
+Consider a target feature 1 (w1 , c1 , γ1 > 0) held at constant local decay rate γ1 and constant initial
+12
+
+Variational free energy Fvar(q, π) [nats]
+
+(a) Discrete Non-Convex Pareto Duality Gap (Thm. 4.2)
+
+(b) Four-Regime Separation Theorem (Thm. 5.1)
+Regime (T, T)
+True Passive StabilityRegime (T, F) — REFUTES v1 §4.5
+
+e2(2, 5)
+
+5
+
+Free Baseline
+(FB = T: pop drift = 0)
+
+em(6, 4)
+
+4
+
+μ = ( 14 , 14 , 14 , 14 )
+ṗ = 0, ḣ = 0, σ = 0
+
+Duality gap Δ = 32
+
+3
+2
+
+Convex hull chord (λsw = 1/2)
+Discrete Pareto front
+Unreachable em = (6, 4) (optimal at B = 7)
+Hard budget cap B = 7
+
+1
+2
+
+4
+
+6
+
+8
+
+e1(10, 1)
+
+Non-Free Baseline
+(FB = F: pop drift ≠ 0)
+
+10
+
+Physical maintenance power Pmaint(Φ(q, π))
+
+1 , 1 , 1 ): ṗ = 0
+μ = ( 25 , 10
+4 4
+ḣ = 35 > 0, σ ≥ 25 > 0
+
++ Qubit pure dephasing
+
+Regime (F, T)
+Decoupled Protected
+
+Regime (F, F)
+Generic Active
+
+μ = ( 38 , 38 , 18 , 18 ), γin = 0
+
+ṗ = − 12 ≠ 0, ḣ = 0
+
+μ = ( 12 , 14 , 18 , 18 )
+ṗ = − 12 , ḣ = 12 > 0
+
+Passively Stable
+(PS = T: loss = 0)
+
+Actively Maintained
+(PS = F: loss > 0)
+
+Figure 4: (a) Discrete 3-encoding Pareto trade-off (Pmaint , Fvar ) demonstrating a strict duality gap
+∆ = 3/2 at hard budget B = 7: intermediate encoding em = (6, 4) is uniquely budget-optimal yet
+strictly unreachable under every linear penalty λ ≥ 0 (Theorem 5.3(iii)). (b) 2×2 Four-Regime
+Separation Diagram (Theorem 6.1) explicitly highlighting the (T, F) refutation of v1 Section 4.5.
+encoding SNR under shared net budget Bnet > 0. Under a passive local-SNR null model (no shared
+maintenance budget), introducing an unrelated competitor feature 0 on a disjoint sensor/readout
+channel leaves a1 invariant. Under the KKT maintenance-constrained model (Theorem 4.1),
+introducing a higher-efficiency
+competitor feature 0 with ρ0 > µ⋆solo (Bnet ) strictly increases the
+q
+p
+shadow price ( µ⋆joint > µ⋆solo ) and strictly depresses target availability:
+a⋆,joint
+(Bnet ) = max
+1
+
+
+
+0, 1 −
+
+q
+
+µ⋆joint
+
+r
+
+c1 γ1
+w1
+
+
+
+< a⋆,solo
+(Bnet ).
+1
+
+(20)
+
+For the exact benchmark w1 = 4, c1 = 1, γ1 = 1 (ρ1 = 4) with competitor w0 = 16, c0 = 1, γ0 = 1
+(ρ0 = 16), at Bnet = 2 availability drops from a⋆,solo
+= 2/3 to a⋆,joint
+= 1/4, and for all Bnet ≤ 1
+1
+1
+⋆,joint
+⋆,solo
+feature 1 undergoes complete extinction (a1
+= 0 vs. a1
+= Bnet /(Bnet + 1) > 0; Figure 3(b)).
+Proof. With Sr = j∈A rj ,pScg = j∈A cj γj , and competitor (r0 , c0 γ0 ) satisfying r0 /(c0 γ0 ) =
+√
+ρ0 > Sr /(Bnet + Scg ) = µ⋆solo , cross-multiplying yields r0 (Bnet + Scg ) > Sr c0 γ0 , which is
+algebraically equivalent to the strict mediant inequality
+P
+
+P
+
+q
+Sr
+Sr + r0
+<
+= µ⋆joint .
+Bnet + Scg
+Bnet + Scg + c0 γ0
+p
+√ p
+Multiplying by c1 γ1 /w1 > 0 strictlyq
+lowers 1 − µ⋆ c1 γ1 /w1 . Direct substitution at Bnet = 2
+p
+= 1 − 3/4 = 1/4.
+gives µ⋆solo = 2/3, a⋆,solo
+= 2/3, and µ⋆joint = 6/4 = 3/2, a⋆,joint
+1
+1
+
+In addition, sweeping readout delay T across the open-loop-predicted crossover T ⋆ = (WBload −
+WAload )/(PA −PB ) (Theorem 3.4(i)) yields a zero-free-parameter sign flip in energy-optimal encoding
+preference, directly testable in synthetic and neuromorphic hardware without circularity.
+Honest scope, demarcation, and explicit non-claims. We enforce a strict three-tier epistemic boundary:
+(a) Proved mathematical results (Sections 2–7): All theorems, bounds, duality gaps, and regime
+separations hold rigorously for the specified finite-state Markov, coupled-budget, KKT waterfilling, and encoding-map active-inference models.
+(b) Direct engineering domain: Synthetic RL/active-inference agents and neuromorphic hardware
+with metered power caps Pavail , resting power Pbase , and open-loop decay rates γk .
+13
+
+(c) Unverified biological/cognitive hypotheses: Analogies to persistent versus activity-silent working
+memory [20, 27], cortical resting versus signaling ATP budgets [1], and Global Workspace
+broadcast stability [2, 8, 7] remain external empirical hypotheses. No empirical neuroscience or
+psychophysics dataset is analyzed here.
+Explicit non-claims: We do not propose quantum collapse mechanisms, do not derive the Born
+rule, do not posit quantum coherence in biological brains, and make no claims concerning phenomenological consciousness or qualia [5, 6, 28].
+
+8
+
+Formal Verification Architecture and Exact Reproducibility
+
+Every theorem, inequality, and constructive counterexample in Sections 2–7 is verified through two
+independent, zero-float formal pipelines hosted in the public MIT repository https://github.c
+om/lluiseriksson/maintenance-constraint-availability-v2 (release tag v1.0.0):
+1. Standalone zero-Mathlib Lean 4.36.0 formalization (lean/):
+Built over a polymorphic linearly ordered commutative field OrdField F (extending Lean 4 core’s
+Lean.Grind.Field) instantiated constructively by exact rationals QField. All four modules
+(OrderedFieldCore.lean, MarkovMaintenanceBounds.lean, MultiFeatureCapacity.lean,
+EncodingActiveInference.lean) compile cleanly under -DwarningAsError=true with 0
+sorry, 0 warnings, and 0 native_decide. Running lean/AuditAxioms.lean certifies that
+all 57 headline declarations depend strictly on standard Lean 4 axioms within [propext,
+Classical.choice, Quot.sound] (Table 2).
+2. AST-audited zero-float exact Python/SymPy suite (src/, tests/): src/ast_zero_float_
+audit.py inspects every AST node across src/ and tests/ and enforces strictly zero
+float literals, complex literals, float() casts, .evalf() calls, or floating-point library imports. src/exact_verify.py runs 7 exact rational/symbolic verification suites (producing
+data/exact_certificates.json), and pytest -W error passes 8/8 tests.
+Exact reproducibility commands. From the repository root (with Lean 4.36.0 via elan and
+Python 3.12 with sympy and pytest):
+lake build
+lake env lean -DwarningAsError=true lean/AuditAxioms.lean
+python src/ast_zero_float_audit.py
+python src/exact_verify.py
+pytest -W error -v
+
+References
+[1] David Attwell and Simon B. Laughlin. An energy budget for signaling in the grey matter of
+the brain. Journal of Cerebral Blood Flow & Metabolism, 21(10):1133–1145, 2001.
+[2] Bernard J. Baars. A Cognitive Theory of Consciousness. Cambridge University Press, 1988.
+[3] Andre C. Barato and Udo Seifert. Thermodynamic uncertainty relation for biomolecular
+processes. Physical Review Letters, 114(15):158101, 2015.
+[4] Ned Block. On a confusion about a function of consciousness. Behavioral and Brain Sciences,
+18(2):227–247, 1995.
+[5] David J. Chalmers. Facing up to the problem of consciousness. Journal of Consciousness
+Studies, 2(3):200–219, 1995.
+14
+
+Table 2: Theorem-to-Lean 4.36.0 cross-reference for key headline declarations (subset of all 57
+axiom-audited declarations in lean/AuditAxioms.lean, verified with zero sorry, zero warnings,
+and zero forbidden axioms).
+Paper
+sult
+
+Re-
+
+Field core &
+QField
+Lem. 2.2
+
+Lean Module
+
+Audited Headline Declaration(s)
+
+OrderedFieldCore.lean
+
+QField.instOrdFieldQField, am_gm_sq, cauchy_schwarz_
+finSum, bernoulli_ineq_f
+atanhTwicePartial_mono, atanhTwicePartial_ge_linear,
+log_hellinger_partial_sum_bound
+brahmagupta_fibonacci_hellinger_identity, hellinger_
+ge_sq_diff, cauchy_schwarz_coarse_graining_block,
+coarse_grained_hellinger_maintenance_floor, coarse_
+grained_floor_strictly_positive
+strong_convexity_discrete_kl_step, strong_convexity_
+discrete_pinsker_floor, strong_convexity_continuous_
+kl_rate
+two_tier_engineering_floor, nonreversible_flux_
+maintenance_bound
+coupled_maintenance_superadditivity, additive_cut_
+refutation_witness
+symmetric_coupled_power_quadratic, symmetric_marginal_
+cost_linear_growth, symmetric_sublinear_capacity_
+ceiling, uniform_overload_collapse_theorem
+loading_vs_holding_crossover_iff, discrete_decay_
+geometric_evolution, discrete_exit_time_rational_bound
+kkt_active_feature_amgm_bound, kkt_inactive_feature_
+zero_optimal, kkt_global_waterfilling_optimality, kkt_
+closed_form_pareto_value, kkt_high_weight_fragile_
+dropped_witness
+encoding_non_invariance_obstruction, dimensional_
+calibration_invariance, encoding_infimum_lower_bound
+revealed_preference_power_monotone, policy_switch_
+exact_threshold_iff, lagrangian_weak_duality_bound,
+discrete_pareto_nonconvex_duality_gap_witness, global_
+workspace_broadcast_requires_maintenance
+regime_TT_equilibrium_witness, regime_TF_refutes_v1_
+sec45_classical_4state, regime_TF_quantum_pure_
+dephasing, regime_FT_decoupled_protected, regime_FF_
+generic_active, four_regime_separation_theorem
+kkt_discriminator_competitor_drop
+
+OrderedFieldCore.lean
+
+Thm. 2.3
+
+OrderedFieldCore.lean,
+MarkovMaintenanceBounds.lean
+
+Thm. 2.5
+
+OrderedFieldCore.lean
+
+Prop. 2.6
+
+MarkovMaintenanceBounds.lean
+
+Thm. 3.2
+
+MultiFeatureCapacity.lean
+
+Thm. 3.3
+
+MultiFeatureCapacity.lean
+
+Thm. 3.4
+
+MultiFeatureCapacity.lean
+
+Thm.
+4.1,
+Cor. 4.2
+
+MultiFeatureCapacity.lean
+
+Thm. 5.2
+
+EncodingActiveInference.lean
+
+Thm.
+5.3,
+Cor. 5.4
+
+EncodingActiveInference.lean
+
+Thm. 6.1
+
+MarkovMaintenanceBounds.lean
+
+Thm. 7.1
+
+MultiFeatureCapacity.lean
+
+[6] David J. Chalmers. The Conscious Mind: In Search of a Fundamental Theory. Oxford
+University Press, 1996.
+[7] Stanislas Dehaene. Consciousness and the Brain: Deciphering How the Brain Codes Our
+Thoughts. Viking, 2014.
+[8] Stanislas Dehaene and Lionel Naccache. Towards a cognitive neuroscience of consciousness:
+basic evidence and a workspace framework. Cognition, 79(1–2):1–37, 2001.
+[9] Lluis Eriksson. The conditional maintenance work theorem: Multi-cycle battery-assisted
+power lower bounds, exact pinching and non-tracial Petz–Takesaki decompositions, and type I
+factorization obstructions, 2025. AIRR.SCIENCE record ARR-2025-76C3S3SSMP8HJ8NF,
+https://airr.science/papers/ARR-2025-76C3S3SSMP8HJ8NF/.
+[10] Lluis Eriksson. The Heisenberg cut as a resource boundary: An operational outlook from
+coherence maintenance costs, 2025. AIRR.SCIENCE record ARR-2025-1Q29S482V08T1VV0,
+https://airr.science/papers/ARR-2025-1Q29S482V08T1VV0/.
+
+15
+
+[11] Lluis Eriksson. Operational coherence maintenance and the quantum–classical boundary: Formal definitions, falsifiable protocols, and an outlook for cognitive systems, 2025.
+AIRR.SCIENCE record ARR-2025-199995HEM58RZAPN, https://airr.science/papers/
+ARR-2025-199995HEM58RZAPN/.
+[12] Karl Friston. The free-energy principle: a unified brain theory? Nature Reviews Neuroscience,
+11(2):127–138, 2010.
+[13] Samuel J. Gershman. Origin of perseveration in the trade-off between reward and complexity.
+Cognition, 204:104394, 2020.
+[14] Takahiro Hatano and Shin-ichi Sasa. Steady-state thermodynamics of Langevin systems.
+Physical Review Letters, 86(16):3463–3466, 2001.
+[15] Jordan M. Horowitz and Todd R. Gingrich. Thermodynamic uncertainty relations constrain
+non-equilibrium fluctuations. Nature Physics, 16(1):15–20, 2020.
+[16] Rolf Landauer. Irreversibility and heat generation in the computing process. IBM Journal of
+Research and Development, 5(3):183–191, 1961.
+[17] Simon B. Laughlin, Rob R. de Ruyter van Steveninck, and John C. Anderson. The metabolic
+cost of neural information. Nature Neuroscience, 1(1):36–41, 1998.
+[18] Falk Lieder and Thomas L. Griffiths. Resource-rational analysis: understanding human
+cognition as the optimal use of limited computational resources. Behavioral and Brain
+Sciences, 43:e1, 2020.
+[19] David Marr. Vision: A Computational Investigation into the Human Representation and
+Processing of Visual Information. W. H. Freeman, 1982.
+[20] Gianluigi Mongillo, Omri Barak, and Misha Tsodyks. Synaptic theory of working memory.
+Science, 319(5869):1543–1546, 2008.
+[21] Pedro A. Ortega and Daniel A. Braun. Thermodynamics as a theory of decision-making with
+information-processing costs. Proceedings of the Royal Society A, 469(2153):20120683, 2013.
+[22] Thomas Parr and Karl J. Friston. Generalised free energy and active inference. Biological
+Cybernetics, 113(5–6):495–513, 2019.
+[23] Juan M. R. Parrondo, Jordan M. Horowitz, and Takahiro Sagawa. Thermodynamics of
+information. Nature Physics, 11(2):131–139, 2015.
+[24] Takahiro Sagawa and Masahito Ueda. Nonequilibrium thermodynamics of feedback control.
+Physical Review E, 85(2):021104, 2012.
+[25] Udo Seifert. Stochastic thermodynamics, fluctuation theorems and molecular machines.
+Reports on Progress in Physics, 75(12):126001, 2012.
+[26] Herbert A. Simon. A behavioral model of rational choice. The Quarterly Journal of Economics,
+69(1):99–118, 1955.
+[27] Mark G. Stokes. ‘activity-silent’ working memory in prefrontal cortex: a dynamic coding
+framework. Trends in Cognitive Sciences, 19(7):394–405, 2015.
+[28] Giulio Tononi, Melanie Boly, Marcello Massimini, and Christof Koch. Integrated information
+theory: from consciousness to its physical substrate. Nature Reviews Neuroscience, 17(7):450–
+461, 2016.
+
+16
+
+

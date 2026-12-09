@@ -1,0 +1,133 @@
+{
+  "suite_1_classical_coarse_grained": {
+    "four_state_hellinger_floor_exact": "2 - sqrt(3)",
+    "four_state_quadratic_floor": "1/4",
+    "four_state_sigma_exact": "log(2)/2",
+    "four_state_sigma_rational_lower": "1895132203169713822916/5468195662683852030075",
+    "grid_checks": 64
+  },
+  "suite_2_four_regime_separation": {
+    "classical_TF_parity_loss": "3/5",
+    "classical_TF_pop_drift": "0",
+    "classical_TF_sigma_exact": "3*log(2)/5",
+    "classical_TF_sigma_rat_lower": "346617686907988864/833439363311058075",
+    "quantum_TF_cdot_rat_lower": "1541989106264611/2807157951037440"
+  },
+  "suite_3_coupled_capacity_collapse": {
+    "additive_refutation": {
+      "B": "6",
+      "P1": "2",
+      "P12": "10",
+      "P2": "2"
+    },
+    "symmetric_capacities": {
+      "10": {
+        "coupled_exact": 3,
+        "naive_linear": 5
+      },
+      "100": {
+        "coupled_exact": 12,
+        "naive_linear": 50
+      },
+      "25": {
+        "coupled_exact": 5,
+        "naive_linear": 12
+      },
+      "50": {
+        "coupled_exact": 8,
+        "naive_linear": 25
+      }
+    }
+  },
+  "suite_4_crossover_and_exit": {
+    "T_star": "2",
+    "discrete_exit_checks": {
+      "1/10": {
+        "n_bernoulli_cert": 7,
+        "n_exact": 6
+      },
+      "1/4": {
+        "n_bernoulli_cert": 3,
+        "n_exact": 2
+      },
+      "1/5": {
+        "n_bernoulli_cert": 4,
+        "n_exact": 3
+      }
+    }
+  },
+  "suite_5_kkt_waterfilling": {
+    "critical_budgets": [
+      "0",
+      "1/3",
+      "3/2",
+      "6"
+    ],
+    "discriminator_B2": {
+      "a1_solo": "2/3",
+      "a1_with_competitor": "1/4"
+    },
+    "high_weight_drop_V_star": "4/3",
+    "phases": [
+      {
+        "B": "1/6",
+        "V_star": "16/7",
+        "active_count": 1,
+        "mu_star": "576/49",
+        "u_star": [
+          "1/6",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "B": "1",
+        "V_star": "26/3",
+        "active_count": 2,
+        "mu_star": "49/9",
+        "u_star": [
+          "5/7",
+          "2/7",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "B": "3",
+        "V_star": "31/2",
+        "active_count": 3,
+        "mu_star": "9/4",
+        "u_star": [
+          "5/3",
+          "1",
+          "1/3",
+          "0"
+        ]
+      },
+      {
+        "B": "10",
+        "V_star": "680/29",
+        "active_count": 4,
+        "mu_star": "625/841",
+        "u_star": [
+          "91/25",
+          "62/25",
+          "33/25",
+          "64/25"
+        ]
+      }
+    ]
+  },
+  "suite_6_encoding_active_inference": {
+    "exact_duality_gap": "3/2",
+    "hard_budget_opt_F": "4",
+    "lagrangian_dual_opt": "5/2",
+    "lambda_sw_12": "1/2"
+  },
+  "suite_7_two_tier_scale_audit": {
+    "cmos_over_landauer_floor_int": 337077,
+    "cortical_over_landauer_floor_int": 33707734,
+    "kBT_310K_J_exact": "42800119/10000000000000000000000000000"
+  }
+}

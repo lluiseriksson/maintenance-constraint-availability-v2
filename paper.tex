@@ -1,0 +1,581 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=2.6cm,right=2.1cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=ForestGreen,urlcolor=RoyalBlue]{hyperref}
+\usepackage{microtype}
+
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\sloppy
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\kBT}{k_{\mathrm{B}}T}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\dKL}{d_{\mathrm{KL}}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Qcal}{\mathcal{Q}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Ycal}{\mathcal{Y}}
+\newcommand{\Bnet}{B_{\mathrm{net}}}
+\newcommand{\Pavail}{P_{\mathrm{avail}}}
+\newcommand{\Pbase}{P_{\mathrm{base}}}
+\newcommand{\Pmaint}{P_{\mathrm{maint}}}
+\newcommand{\Phold}{P_{\mathrm{hold}}}
+\newcommand{\Pthermo}{P_{\mathrm{thermo}}}
+\newcommand{\Pop}{P_{\mathrm{op}}}
+\newcommand{\Fvar}{F_{\mathrm{var}}}
+\newcommand{\Wload}{W^{\mathrm{load}}}
+\newcommand{\gammagap}{\gamma_{\mathrm{gap}}}
+
+\title{\vspace{-0.8cm}\bfseries The Maintenance Constraint:\\
+Exact Resource-Feasibility Boundaries, Multi-Feature Collapse Thresholds, and Encoding-Map Trade-Offs for Finite-Budget Cognitive Availability}
+
+\author{Lluis Eriksson\\[3pt]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{\small \texttt{ARR-2025-4MV7NKFB2G9KXV82} \;(v2: December 9, 2026;\; v1: December 24, 2025)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a completely self-contained, mathematically rigorous, and formally verified revision (\texttt{v2}) of \texttt{ARR-2025-4MV7NKFB2G9KXV82}. Whereas the archived first version was a seven-page conceptual essay that contained no proofs of its own and relied on an external quantum-coherence anchor, this revision develops a substrate-general classical mathematical theory of finite-resource maintenance-constrained information-processing systems and resolves every technical objection identified in the archived assessments:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt,topsep=3pt]
+\item \emph{Classical Coarse-Grained Maintenance Power Floors:} For any finite-state reversible Markov substrate $(\Xcal,Q,\pi)$ with spectral gap $\gammagap>0$ and any coarse-grained functional feature map $f:\Xcal\to\Ycal$, we combine the Log--Hellinger inequality, Poincar\'e spectral-gap domination, Cauchy--Schwarz block contraction, and the Brahmagupta--Fibonacci identity to prove that holding target block occupancy $p=1-\varepsilon>\pi_B$ requires thermodynamic maintenance power $\Pthermo(\mu)\ge \kBT\sigma(\mu)\ge 4\kBT\gammagap(\sqrt{p(1-\pi_B)}-\sqrt{(1-p)\pi_B})^2\ge 4\kBT\gammagap(p-\pi_B)^2>0$, eliminating v1's quantum-coherence crutch and microstate-only gap. For lumped binary channels we prove exact $4$-strong-convexity discrete-time and continuous-time KL dissipation floors, and we explicitly separate Tier~I thermodynamic floors ($\kBT$) from Tier~II hardware/metabolic scales ($E_{\mathrm{op}}\ge \kBT\ln 2$) together with a non-reversible outward-flux bound.
+\item \emph{Multi-Feature Operational Cut, Superadditive Cross-Talk, and Capacity Collapse:} Incorporating error tolerance $\varepsilon$, holding horizon $T$, resting housekeeping baseline $\Pbase$, and pairwise cross-talk coupling $C_{kj}\ge 0$, we prove exact superadditivity of coupled holding power, refute naive additive operational cuts via an explicit two-feature witness ($2+2=4<6<10$), prove the exact symmetric quadratic capacity law $P_{\mathrm{sym}}(m)=c\kappa m^2+c(\gamma-\kappa)m$ with sublinear ceiling $m_{\max}\le\sqrt{\Bnet/(c\kappa)}$ and uniform overload collapse, establish the exact loading-vs.-holding crossover horizon $T^\star=(W_B-W_A)/(P_A-P_B)$, and prove an exact Bernoulli rational exit-time certificate for unmaintained discrete-time decay.
+\item \emph{Exact KKT Water-Filling Pareto Frontier and Sharp Availability Extinction:} For heterogeneous multi-feature availability maximization $V(u)=\sum_k w_k u_k/(u_k+\gamma_k)$ under $\sum_k c_k u_k\le\Bnet$, we prove global optimality purely algebraically via AM--GM Lagrangian certification, deriving exact closed-form water-filling allocations, exact critical entry budgets $B_{\mathrm{crit}}(r)$, and the piecewise-rational concave Pareto frontier $V^\star(\Bnet)=\sum_{j\le r}w_j-(\sum_{j\le r}\sqrt{w_jc_j\gamma_j})^2/(\Bnet+\sum_{j\le r}c_j\gamma_j)$. Features with maintenance-efficiency index $\rho_k=w_k/(c_k\gamma_k)\le\mu^\star(\Bnet)$ drop identically to zero availability, even when their task weight strictly exceeds that of surviving features (witnessed at $w_2=9>w_1=4$).
+\item \emph{Well-Posed Encoding-Map Active Inference and Discrete Duality Gaps:} Introducing an explicit belief-to-substrate encoding map $\Phi:\Qcal\times\Pi\to\Mcal_{\mathrm{sub}}$, we prove an encoding non-invariance obstruction (identical $\Fvar(q)$ yet $P(\Phi_1)=1/4>0=P(\Phi_2)$), establish dimensional scale invariance of $\mathcal{J}_\Phi=\Fvar+(\tilde\lambda\beta_{\mathrm{eff}}T)\Pmaint(\Phi)$ in dimensionless nats, prove revealed-preference monotonicity and the exact policy-switch threshold $\lambda_{\mathrm{sw}}=(F_2-F_1)/(P_1-P_2)$, and construct a three-encoding witness demonstrating a strict duality gap ($\Delta=3/2$) where hard budget caps select an intermediate encoding unreachable by any linear penalty $\lambda\ge 0$.
+\item \emph{Four-Regime Separation Theorem (Explicit Retraction of v1 Section~4.5):} We explicitly retract v1's false equivalence between stationary-population free-baseline regimes and passive stability, proving logical independence across all four truth-table cells via exact four-state classical and qubit pure-dephasing witnesses.
+\item \emph{Non-Tautological Operational Discriminator and Honest Demarcation:} We prove a competitor-drop discriminator separating active shared-budget saturation from passive local SNR degradation at constant initial SNR, and we maintain strict demarcation between proved mathematical theorems, synthetic/neuromorphic benchmarks, and unverified biological hypotheses (making no claims regarding phenomenological consciousness, quantum coherence in brains, or empirical neuroscience data).
+\end{enumerate}
+All 57 headline algebraic, Markov, capacity, KKT, encoding-duality, and regime-separation theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 warnings, 0 \texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), paired with an AST-audited zero-float exact \texttt{Fraction}/SymPy verification suite (7/7 suites, 8/8 \texttt{pytest -W error}) in public MIT repository \url{https://github.com/lluiseriksson/maintenance-constraint-availability-v2} (tag \texttt{v1.0.0}).
+\end{abstract}
+
+\section{Introduction, Literature Positioning, and Resolution of v1 Defects}
+\label{sec:intro}
+
+Resource constraints are routinely invoked across bounded rationality~\cite{simon1955behavioral}, computational-level cognitive modeling~\cite{marr1982vision,lieder2020resource}, neural energy accounting~\cite{laughlin1998metabolic,attwell2001energy}, and active inference~\cite{friston2010fep,parr2019generalised}. Yet generic appeals to ``finite resources'' frequently conflate two physically and dynamically distinct quantities: the \emph{one-shot work} required to compute or load an internal representation, and the \emph{sustained maintenance power} required to hold a coarse-grained state feature within functional error tolerance $\varepsilon$ over a downstream readout horizon $T$ against uncontrolled noise, leakage, and cross-talk.
+
+The archived first version (\texttt{v1}) of \texttt{ARR-2025-4MV7NKFB2G9KXV82} articulated this loading-vs.-holding intuition as a verbal bridge from maintainability to functional cognitive availability~\cite{block1995confusion,dehaene2001towards}, while explicitly disclaiming phenomenological consciousness~\cite{chalmers1995facing,chalmers1996conscious} and quantum-brain hypotheses. However, frontier-model assessments of \texttt{v1} identified three decisive material objections and several structural weaknesses: (1)~\texttt{v1} contained zero original theorems, proofs, or code, relying entirely on an imported quantum-coherence inequality from companion preprints~\cite{eriksson2025cmwt,eriksson2025heisenberg,eriksson2025ocm} whose incremental term vanishes for classical substrates and whose thermodynamic scale ($\kBT$) sits many orders of magnitude below neural or CMOS budgets; (2)~the ``operational cut'' omitted tolerance $\varepsilon$, holding horizon $T$, resting baseline power, and multi-feature coupling, while the penalized active-inference objective wrote $\Pmaint(q,\pi)$ directly on abstract beliefs without a belief-to-substrate encoding map or dimensional consistency; and (3)~\texttt{v1} Section~4.5 and Appendix~A.1 falsely equated the \emph{free-baseline regime} (stationary coarse-grained populations) with \emph{passive stability} (vanishing feature loss rate). Table~\ref{tab:v1-resolution} maps every \texttt{v1} defect to its exact mathematical resolution in \texttt{v2}.
+
+\begin{table}[t]
+\centering
+\caption{Complete audit mapping every \texttt{v1} material objection and secondary weakness to its exact \texttt{v2} resolution and machine-checked Lean~4.36.0 certification.}
+\label{tab:v1-resolution}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}p{5.1cm}X@{}}
+\toprule
+\textbf{v1 Defect / Objection} & \textbf{v2 Mathematical Resolution} & \textbf{Section \& Lean~4 Certificate} \\
+\midrule
+MO1: No classical proof of P3; quantum-coherence crutch; microstate-only gap &
+Self-contained classical coarse-grained Hellinger/Poincar\'e power floor (Thm.~\ref{thm:coarse-floor}) + $4$-strong-convexity KL floors (Thm.~\ref{thm:strong-conv}) &
+Sec.~\ref{sec:classical-bounds}; \texttt{coarse\_grained\_hellinger\_maintenance\_floor}, \texttt{strong\_convexity\_discrete\_pinsker\_floor} \\
+Scale gap ($\kBT$ vs.\ neural/CMOS budgets) &
+Explicit Tier~I ($\kBT$) vs.\ Tier~II ($E_{\mathrm{op}}\ge \kBT\ln 2$) separation + non-reversible flux bound (Prop.~\ref{prop:two-tier}) &
+Sec.~\ref{sec:classical-bounds}; \texttt{two\_tier\_engineering\_floor}, \texttt{nonreversible\_flux\_maintenance\_bound} \\
+MO2a: Underspecified cut (no $\varepsilon, T$, baseline, or multi-feature coupling) &
+Exact $(\varepsilon,T,\Pavail,\Pbase,C)$ cut, superadditivity (Thm.~\ref{thm:superadd}), quadratic ceiling (Thm.~\ref{thm:quad-cap}), $T^\star$ \& exit time (Thm.~\ref{thm:crossover-exit}), KKT water-filling (Thm.~\ref{thm:kkt}) &
+Sec.~\ref{sec:capacity}--\ref{sec:kkt}; \texttt{coupled\_maintenance\_superadditivity}, \texttt{additive\_cut\_refutation\_witness}, \texttt{kkt\_global\_waterfilling\_optimality} \\
+MO2b: Ill-posed $\Pmaint(q,\pi)$; unit mismatch; penalty vs.\ budget conflation &
+Explicit encoding map $\Phi$, non-invariance obstruction \& dimensional invariance (Thm.~\ref{thm:encoding}), policy switch \& discrete duality gap $\Delta=3/2$ (Thm.~\ref{thm:duality}) &
+Sec.~\ref{sec:encoding}; \texttt{encoding\_non\_invariance\_obstruction}, \texttt{dimensional\_calibration\_invariance}, \texttt{discrete\_pareto\_nonconvex\_duality\_gap\_witness} \\
+MO3: False conflation of free-baseline and passive stability (v1 \S4.5) &
+Explicit retraction + Four-Regime Separation Theorem (Thm.~\ref{thm:four-regime}) with exact 4-state classical \& qubit witnesses &
+Sec.~\ref{sec:regimes}; \texttt{regime\_TF\_refutes\_v1\_sec45\_classical\_4state}, \texttt{four\_regime\_separation\_theorem} \\
+Qualitative predictions; SNR confound; literature \& provenance gaps &
+Competitor-drop discriminator (Thm.~\ref{thm:discriminator}), accurate Attwell--Laughlin/TUR/working-memory citations, all refs cited, canonical AIRR URLs, clean \texttt{v2} labeling &
+Sec.~\ref{sec:intro}, \ref{sec:protocols}, \ref{sec:verification}; \texttt{kkt\_discriminator\_competitor\_drop} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Literature positioning.}
+This revision integrates four established bodies of research that \texttt{v1} either omitted or mischaracterized:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+\item \emph{Classical stochastic thermodynamics and feedback control:} Sustained nonequilibrium steady states (NESS) incur housekeeping dissipation~\cite{hatano2001steady,seifert2012stochastic}, constrained by thermodynamic uncertainty relations (TUR)~\cite{barato2015tur,horowitz2020tur} and information-thermodynamic feedback bounds~\cite{landauer1961irreversibility,sagawa2012nonequilibrium,parrondo2015thermodynamics}. Section~\ref{sec:classical-bounds} derives a directly computable \emph{coarse-grained} lower bound tied explicitly to block occupancy $p=1-\varepsilon$, equilibrium prior $\pi_B$, and Markov spectral gap $\gammagap$, complementing microstate NESS and TUR bounds.
+\item \emph{Neural metabolic budgets (correcting \texttt{v1} Section~6):} Contrary to \texttt{v1}'s oversimplified claim that metabolic-budget studies treat only signaling energy, Attwell and Laughlin~\cite{attwell2001energy} explicitly partition cortical grey-matter ATP expenditure into both \emph{resting/housekeeping} maintenance (Na$^+$/K$^+$ ATPase countering resting ion leak, roughly $13\%$ in rodent cortex and up to $\sim 50\%$ in lower-firing human cortex) and active signaling (action potentials, postsynaptic receptors, and transmitter recycling), building on~\cite{laughlin1998metabolic}. Our model directly incorporates a dedicated resting housekeeping floor $\Pbase$ alongside task-specific feature maintenance $\Phold(S)$ (Section~\ref{sec:capacity}).
+\item \emph{Working memory persistence vs.\ activity-silent storage:} Synaptic facilitation accounts of ``activity-silent'' working memory~\cite{mongillo2008synaptic,stokes2015activity} provide concrete biological candidates for low-holding-power or near-passively-stable regimes contrasted with metabolically expensive persistent-firing attractors. We treat these strictly as external empirical analogies (Section~\ref{sec:protocols}), not proved biological identifications.
+\item \emph{Resource-rationality, complexity-penalized control, and functional availability:} Information-theoretic control costs appear in thermodynamic bounded rationality~\cite{ortega2013thermodynamics}, reward--complexity trade-offs~\cite{gershman2020origin}, and variational active inference~\cite{friston2010fep,parr2019generalised}. Here we isolate \emph{physical holding power} via an explicit belief-to-substrate encoding map $\Phi$, showing why abstract KL complexity penalties cannot substitute for substrate-level maintenance budgets (Theorem~\ref{thm:encoding}). Throughout, ``availability'' denotes functional downstream usability~\cite{block1995confusion,baars1988cognitive,dehaene2001towards,dehaene2014consciousness}, explicitly distinguished from both phenomenal consciousness~\cite{chalmers1995facing,chalmers1996conscious} and integrated-information measures of phenomenal experience~\cite{tononi2016iit}.
+\end{enumerate}
+
+\section{Classical Substrate-General Maintenance Power Lower Bounds}
+\label{sec:classical-bounds}
+
+We first replace \texttt{v1}'s imported quantum anchor with a completely self-contained classical stochastic-control derivation that applies directly to \emph{coarse-grained functional manifolds} on arbitrary finite-state reversible Markov substrates.
+
+\begin{definition}[Finite Markov Substrate and Coarse-Grained Functional Manifold]
+\label{def:substrate}
+A \emph{finite reversible Markov substrate} is a triple $(\Xcal, Q, \pi)$ where $\Xcal=\{1,\dots,n\}$ is a finite microstate space, $Q=(Q_{ij})_{i,j\in\Xcal}$ is a continuous-time Markov generator ($Q_{ij}\ge 0$ for $i\neq j$, $\sum_j Q_{ij}=0$), and $\pi\in\Delta(\Xcal)$ is a strictly positive stationary distribution ($\pi_i>0$) satisfying detailed balance $\pi_i Q_{ij} = \pi_j Q_{ji}$ for all $i,j\in\Xcal$. The \emph{Dirichlet form} of $u,v:\Xcal\to\mathbb{R}$ is
+\begin{equation}
+\label{eq:dirichlet}
+\Ecal(u,v) := \frac{1}{2}\sum_{i,j\in\Xcal} \pi_i Q_{ij}(u_i - u_j)(v_i - v_j),
+\end{equation}
+and the \emph{spectral gap} is $\gammagap := \inf\{\Ecal(u,u)/\mathrm{Var}_\pi(u) : \mathrm{Var}_\pi(u)>0\}\ge 0$, where $\mathrm{Var}_\pi(u) := \sum_i \pi_i u_i^2 - (\sum_i \pi_i u_i)^2$. A \emph{coarse-grained functional feature} is a surjection $f:\Xcal\to\Ycal$ with macrostate blocks $B_y := f^{-1}(y)$. For a target value $y^\star\in\Ycal$ (writing $B:=B_{y^\star}$ and $\pi_B:=\pi(B)\in(0,1)$) and error tolerance $\varepsilon\in[0,1-\pi_B)$, the \emph{functional availability manifold} is
+\begin{equation}
+K_\varepsilon(B) := \bigl\{\mu \in \Delta(\Xcal) : \mu(B) \ge 1 - \varepsilon\bigr\}.
+\end{equation}
+\end{definition}
+
+Under uncontrolled relaxation $\dot\mu_t = \mu_t Q$, the instantaneous non-equilibrium free-energy dissipation (entropy production) rate of any strictly positive state $\mu\in\Delta(\Xcal)$ with density $\rho_i := \mu_i/\pi_i$ is
+\begin{equation}
+\label{eq:entropy-prod}
+\sigma(\mu) := -\left.\frac{d}{dt}\DKL(\mu_t\|\pi)\right|_{t=0}
+= \frac{1}{2}\sum_{i,j\in\Xcal} \pi_i Q_{ij}\,(\rho_i - \rho_j)\ln\!\frac{\rho_i}{\rho_j} \;\ge\; 0.
+\end{equation}
+Sustaining a stationary distribution $\mu$ (or compensating instantaneous relaxation at bath temperature $T>0$) requires thermodynamic maintenance power $\Pthermo(\mu) \ge \kBT\,\sigma(\mu)$~\cite{seifert2012stochastic,eriksson2025cmwt}. The next lemma provides the exact algebraic bridge from $\sigma(\mu)$ to the Dirichlet form of $\sqrt{\rho}$.
+
+\begin{lemma}[Log--Hellinger Inequality and Monotone Maclaurin Lower Bracket]
+\label{lem:log-hellinger}
+For all $a,b>0$,
+\begin{equation}
+\label{eq:log-hellinger}
+(a - b)\ln\!\frac{a}{b} \;\ge\; 4\bigl(\sqrt{a}-\sqrt{b}\bigr)^2,
+\end{equation}
+with equality if and only if $a=b$. Moreover, for $u=\sqrt{a/b}\ge 1$ and $t=(u-1)/(u+1)\in[0,1)$, every finite Maclaurin partial sum $L_M(t):=2\sum_{k=0}^{M}\frac{t^{2k+1}}{2k+1}$ ($M\in\mathbb{N}$) increases monotonically to $\ln u = 2\operatorname{atanh}(t)$ and satisfies the purely rational bound
+\begin{equation}
+(u^2 - 1)\cdot 2 L_M\!\left(\frac{u-1}{u+1}\right) \;\ge\; 4(u-1)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By symmetry in $(a,b)$ assume $a\ge b>0$ and set $u:=\sqrt{a/b}\ge 1$, $t:=(u-1)/(u+1)\in[0,1)$. Since $u=(1+t)/(1-t)$, we have $\ln u = 2\operatorname{atanh}(t) = 2\sum_{k=0}^\infty \frac{t^{2k+1}}{2k+1}$. Every summand is nonnegative, so $L_M(t)$ is nondecreasing in $M$ and $L_M(t)\ge L_0(t)=2t=2(u-1)/(u+1)$. Multiplying by $2(u^2-1)=2(u-1)(u+1)\ge 0$ gives $(u^2-1)\cdot 2L_M(t)\ge 4(u-1)^2$; letting $M\to\infty$ yields $(u^2-1)\ln(u^2)\ge 4(u-1)^2$, and multiplying by $b>0$ gives~\eqref{eq:log-hellinger}. Equality holds iff $t=0$, i.e., $a=b$.
+\end{proof}
+
+\begin{theorem}[Universal Classical Coarse-Grained Maintenance Power Floor]
+\label{thm:coarse-floor}
+Let $(\Xcal,Q,\pi)$ be a finite reversible Markov substrate with spectral gap $\gammagap>0$ at temperature $T>0$, and let $B\subset\Xcal$ be any coarse-grained feature block with $0<\pi_B<1$. For every strictly positive microstate $\mu\in K_\varepsilon(B)$ with coarse occupancy $p:=\mu(B)\ge 1-\varepsilon>\pi_B$, the instantaneous entropy production rate and thermodynamic maintenance power obey
+\begin{align}
+\Pthermo(\mu) \;\ge\; \kBT\,\sigma(\mu)
+&\;\ge\; 4\kBT\,\gammagap\Bigl(1 - F(f_\#\mu, f_\#\pi)^2\Bigr) \nonumber\\
+&\;\ge\; 4\kBT\,\gammagap\Bigl(\sqrt{p(1-\pi_B)} - \sqrt{(1-p)\pi_B}\Bigr)^2 \nonumber\\
+&\;\ge\; 4\kBT\,\gammagap\,(p - \pi_B)^2 \;>\; 0, \label{eq:coarse-floor}
+\end{align}
+where $F(\nu,\tau):=\sum_x \sqrt{\nu_x\tau_x}$ is the Bhattacharyya affinity and $f_\#\mu$ denotes the coarse-grained distribution on $\Ycal$.
+\end{theorem}
+
+\begin{proof}
+Set $s_i:=\sqrt{\rho_i}=\sqrt{\mu_i/\pi_i}$. Applying Lemma~\ref{lem:log-hellinger} termwise to~\eqref{eq:entropy-prod} yields $\sigma(\mu)\ge 4\Ecal(s,s)$. By definition of $\gammagap$,
+\[
+\Ecal(s,s) \;\ge\; \gammagap\,\mathrm{Var}_\pi(s)
+= \gammagap\left(\sum_{i\in\Xcal}\pi_i\frac{\mu_i}{\pi_i} - \left(\sum_{i\in\Xcal}\pi_i\sqrt{\frac{\mu_i}{\pi_i}}\right)^2\right)
+= \gammagap\bigl(1 - F(\mu,\pi)^2\bigr).
+\]
+For every coarse block $B_y=f^{-1}(y)$, Cauchy--Schwarz gives $\sum_{i\in B_y}\sqrt{\mu_i\pi_i}\le\sqrt{\mu(B_y)\pi(B_y)}$, hence $F(\mu,\pi)\le F(f_\#\mu,f_\#\pi)$. Applying Cauchy--Schwarz again to the complement $B^c=\bigsqcup_{y\neq y^\star}B_y$ yields
+\[
+F(f_\#\mu,f_\#\pi) \;\le\; \sqrt{p\pi_B} + \sqrt{(1-p)(1-\pi_B)}.
+\]
+Squaring and applying the Brahmagupta--Fibonacci identity
+\[
+\bigl(\sqrt{p\pi_B}+\sqrt{(1-p)(1-\pi_B)}\bigr)^2 + \bigl(\sqrt{p(1-\pi_B)}-\sqrt{(1-p)\pi_B}\bigr)^2
+= \bigl(p+(1-p)\bigr)\bigl(\pi_B+(1-\pi_B)\bigr) = 1
+\]
+gives $1 - F(\mu,\pi)^2 \ge (\sqrt{p(1-\pi_B)}-\sqrt{(1-p)\pi_B})^2$. Finally, factoring
+\[
+p - \pi_B = \bigl(\sqrt{p(1-\pi_B)}-\sqrt{(1-p)\pi_B}\bigr)\bigl(\sqrt{p(1-\pi_B)}+\sqrt{(1-p)\pi_B}\bigr)
+\]
+and noting $(\sqrt{p(1-\pi_B)}+\sqrt{(1-p)\pi_B})^2 = 1 - (\sqrt{p\pi_B}-\sqrt{(1-p)(1-\pi_B)})^2 \le 1$ proves $(\sqrt{p(1-\pi_B)}-\sqrt{(1-p)\pi_B})^2 \ge (p-\pi_B)^2 > 0$. Multiplying by $4\kBT\gammagap$ completes the proof.
+\end{proof}
+
+\begin{example}[Exact 4-State Reversible Benchmark]
+\label{ex:four-state}
+Consider $\Xcal=\{0,1,2,3\}$ with uniform $\pi_i=1/4$, symmetric off-diagonal jump rate $Q_{ij}=1/4$ ($i\neq j$, $Q_{ii}=-3/4$), and blocks $B_1=\{0,1\}$, $B_2=\{2,3\}$ ($\pi_{B_1}=1/2$). The eigenvalues of $-Q$ are $\{0,1,1,1\}$, so $\gammagap=1$. For microstate $\mu=(1/2,1/4,1/8,1/8)$ ($p=\mu(B_1)=3/4$), direct symbolic evaluation yields $\sigma(\mu)=\frac{1}{2}\ln 2 \approx 0.3466$, strictly dominating both the exact coarse-grained Hellinger floor $4\cdot 1\cdot(\sqrt{3/8}-\sqrt{1/8})^2 = 2-\sqrt{3}\approx 0.2679$ and the rational margin floor $4\cdot 1\cdot(3/4-1/2)^2 = 1/4 = 0.25$ (certified zero-float in Suite~1 of \texttt{src/exact\_verify.py}).
+\end{example}
+
+For any lumped two-state reversible channel (or coarse-grained macro-transition with contraction factor $\lambda\in(0,1]$ per step $\Delta t$, so $p'=(1-\lambda)p+\lambda\pi_B$), we obtain an even sharper convex-analytic floor in both discrete and continuous time.
+
+\begin{theorem}[$4$-Strong-Convexity Binary-KL Dissipation Floors]
+\label{thm:strong-conv}
+Let $g(p):=\dKL(p\|\pi_B)=p\ln(p/\pi_B)+(1-p)\ln((1-p)/(1-\pi_B))$ on $(0,1)$ with $\pi_B\in(0,1)$. Then $g''(p)=\frac{1}{p(1-p)}\ge 4$, so $g$ is $4$-strongly convex on $[0,1]$. Consequently:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{Discrete-time step:} Under $p'=(1-\lambda)p+\lambda\pi_B$ with $\lambda\in[0,1]$,
+\begin{equation}
+\Delta D_2(p,\lambda,\pi_B) := g(p) - g(p')
+\;\ge\; \lambda\,\dKL(p\|\pi_B) + 2\lambda(1-\lambda)(p-\pi_B)^2
+\;\ge\; 2\lambda(2-\lambda)(p-\pi_B)^2.
+\end{equation}
+\item \emph{Continuous-time rate ($\lambda=\gamma\,\Delta t$, $\Delta t\to 0^+$):}
+\begin{equation}
+\dot D_2(p,\gamma,\pi_B) := \gamma(p-\pi_B)\ln\!\frac{p(1-\pi_B)}{\pi_B(1-p)}
+\;\ge\; \gamma\,\dKL(p\|\pi_B) + 2\gamma(p-\pi_B)^2
+\;\ge\; 4\gamma(p-\pi_B)^2.
+\end{equation}
+\end{enumerate}
+Both rational constants $2\lambda(2-\lambda)$ and $4\gamma$ are asymptotically sharp as $p\to\pi_B=1/2$.
+\end{theorem}
+
+\begin{proof}
+Define $h(p):=g(p)-2(p-\pi_B)^2$. Then $h(\pi_B)=h'(\pi_B)=0$ and $h''(p)=\frac{1}{p(1-p)}-4=\frac{(2p-1)^2}{p(1-p)}\ge 0$ for all $p\in(0,1)$, so $h$ is convex and nonnegative (yielding Pinsker's inequality $g(p)\ge 2(p-\pi_B)^2$). By convexity of $h$, $h((1-\lambda)p+\lambda\pi_B)\le(1-\lambda)h(p)+\lambda h(\pi_B)=(1-\lambda)h(p)$, which rearranges algebraically to
+\[
+g(p)-g(p') \;\ge\; \lambda g(p) + 2\bigl((1-\lambda)-(1-\lambda)^2\bigr)(p-\pi_B)^2
+= \lambda g(p) + 2\lambda(1-\lambda)(p-\pi_B)^2.
+\]
+Substituting $g(p)\ge 2(p-\pi_B)^2$ yields $\Delta D_2\ge 2\lambda(2-\lambda)(p-\pi_B)^2$. Similarly, convexity of $h$ gives $0=h(\pi_B)\ge h(p)+h'(p)(\pi_B-p)$, i.e.\ $(p-\pi_B)g'(p)\ge g(p)+2(p-\pi_B)^2\ge 4(p-\pi_B)^2$; multiplying by $\gamma\ge 0$ proves~(ii). Expanding around $\pi_B=1/2$ gives $g(1/2+\delta)=2\delta^2+O(\delta^4)$, confirming exact leading-order sharpness.
+\end{proof}
+
+\begin{proposition}[Two-Tier Physical vs.\ Engineering Scale Separation and Non-Reversible Flux Bound]
+\label{prop:two-tier}
+To eliminate the scale gap identified in \texttt{v1}:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{Tier~I vs.\ Tier~II hierarchy:} Every substrate obeys the universal thermodynamic floor $\Pthermo\ge \kBT\,\sigma$ (Tier~I, where $\kBT\approx 4.28\times 10^{-21}\,\mathrm{J}$ at $310\,\mathrm{K}$). Practical digital, neuromorphic, and biological substrates operate at a technology-specific energy-per-restoration-unit scale $E_{\mathrm{op}}\ge \kBT\ln 2$ (Tier~II: e.g., CMOS SRAM refresh $E_{\mathrm{op}}\sim 10^{-15}\,\mathrm{J} > 10^5\,\kBT\ln 2$; cortical synaptic/ATP signaling $E_{\mathrm{op}}\sim 10^{-13}\,\mathrm{J} > 10^7\,\kBT\ln 2$~\cite{attwell2001energy}), yielding operational holding power $\Pop = E_{\mathrm{op}}\,R_{\mathrm{maint}} \ge (\kBT\ln 2)\,R_{\mathrm{maint}}$.
+\item \emph{Non-reversible outward-flux bound:} For any (possibly non-reversible) finite Markov generator $Q$, maintaining $\frac{d}{dt}\mu_t(B)\ge 0$ against outward flux $J_{\mathrm{out}}(\mu;B):=\sum_{i\in B,j\notin B}\mu_i Q_{ij}$ and inward flux $J_{\mathrm{in}}(\mu;B):=\sum_{i\notin B,j\in B}\mu_i Q_{ij}$ requires control restoration flux $J_{\mathrm{ctrl}}\ge J_{\mathrm{out}}-J_{\mathrm{in}}$, hence $\Pop\ge E_{\mathrm{op}}\,\max(0, J_{\mathrm{out}}-J_{\mathrm{in}})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_classical_floors.pdf}
+\caption{(a)~Classical coarse-grained binary-KL dissipation rate $\dot D_2(p)/\gamma$ compared against the exact Hellinger floor $4(\sqrt{p(1-\pi_B)}-\sqrt{(1-p)\pi_B})^2$ (Theorem~\ref{thm:coarse-floor}) and rational margin floor $4(p-\pi_B)^2$ (Theorem~\ref{thm:strong-conv}) at $\pi_B=1/5$. (b)~Discrete-time unmaintained geometric decay $(1-\lambda)^n(p_0-\pi_B)$ versus the Bernoulli rational upper envelope (Theorem~\ref{thm:crossover-exit}(ii)), certifying exit from $K_\varepsilon$ by $N_{\mathrm{cert}}=4$ ($N_{\mathrm{exit}}=3$) at $\lambda=1/5$.}
+\label{fig:classical-floors}
+\end{figure}
+
+\section{Multi-Feature Operational Cut, Cross-Talk, and Capacity Collapse}
+\label{sec:capacity}
+
+To remedy \texttt{v1} Section~3.2's underspecified single-feature cut, we formalize concurrent maintenance over a finite feature library $\Fcal=\{1,\dots,M\}$ with explicit tolerances, holding horizons, resting housekeeping power, and shared-substrate cross-talk.
+
+\begin{definition}[$(\varepsilon, T, \Pavail, \Pbase, C)$-Operational Feasibility Cut]
+\label{def:multi-cut}
+Each feature $k\in\Fcal$ is specified by an intrinsic decay rate $\gamma_k\ge 0$ ($\mathrm{s}^{-1}$), baseline prior $\pi_k\in(0,1)$, one-shot loading work $\Wload_k\ge 0$ ($\mathrm{J}$), error tolerance $\varepsilon_k\in(0,1-\pi_k)$, required readout horizon $T_k>0$ ($\mathrm{s}$), and unit-rate holding cost $c_k(\varepsilon_k)\ge 0$ ($\mathrm{J}$, so $c_k\gamma_k$ has units of Watts $\mathrm{J\,s}^{-1}$). Pairwise interference on the shared substrate is modeled by a nonnegative cross-talk matrix $C=(C_{kj})_{k,j\in\Fcal}$ ($\mathrm{s}^{-1}$, $C_{kk}=0$). When subset $S\subseteq\Fcal$ is concurrently held, feature $k\in S$ experiences effective decay rate $\gamma_k^{\mathrm{eff}}(S):=\gamma_k+\sum_{j\in S}C_{kj}$, and total active holding power is
+\begin{equation}
+\label{eq:coupled-hold}
+P_{\mathrm{hold}}(S) := \sum_{k\in S} c_k\Bigl(\gamma_k + \sum_{j\in S} C_{kj}\Bigr) \qquad [\mathrm{W}].
+\end{equation}
+Given resting housekeeping power $\Pbase\ge 0$ and total power budget $\Pavail\ge 0$, let $\Bnet := \max(0,\Pavail-\Pbase)$. A subset $S\subseteq\Fcal$ lies inside the \emph{multi-feature operational cut} if $P_{\mathrm{hold}}(S)\le\Bnet$, and its total energy expenditure over horizon $T=\max_{k\in S}T_k$ is
+\begin{equation}
+E_{\mathrm{tot}}(S; T) := \sum_{k\in S}\Wload_k + T\bigl(\Pbase + P_{\mathrm{hold}}(S)\bigr) \qquad [\mathrm{J}].
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Superadditivity of Coupled Maintenance Power and Refutation of Naive Additive Cuts]
+\label{thm:superadd}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+\item For any disjoint subsets $S_1, S_2\subseteq\Fcal$ with $c_k\ge 0$ and $C_{kj}\ge 0$,
+\begin{equation}
+P_{\mathrm{hold}}(S_1\cup S_2)
+= P_{\mathrm{hold}}(S_1) + P_{\mathrm{hold}}(S_2)
++ \sum_{k\in S_1}\sum_{j\in S_2}\bigl(c_k C_{kj} + c_j C_{jk}\bigr)
+\;\ge\; P_{\mathrm{hold}}(S_1) + P_{\mathrm{hold}}(S_2).
+\end{equation}
+\item \emph{Refutation of naive additive cuts:} For $M=2$ with $c=(1,1)$, $\gamma=(2,2)$, $C_{12}=C_{21}=3$, and $\Bnet=6$, each singleton costs $P_{\mathrm{hold}}(\{1\})=P_{\mathrm{hold}}(\{2\})=2<\Bnet/2=3$ (so naive additive budgeting predicts strict feasibility with slack $6-4=2$), yet $P_{\mathrm{hold}}(\{1,2\})=10>\Bnet=6$ is strictly infeasible.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Splitting the outer and inner sums of~\eqref{eq:coupled-hold} over $S_1\sqcup S_2$ separates the two intra-set holding powers from the cross-terms $\sum_{k\in S_1,j\in S_2}c_k C_{kj} + \sum_{k\in S_2,j\in S_1}c_k C_{kj}$; relabeling $(k,j)\mapsto(j,k)$ in the second sum yields the exact identity, and nonnegativity of $c_k,C_{kj}$ gives superadditivity. Direct substitution verifies~(ii).
+\end{proof}
+
+\begin{theorem}[Homogeneous Quadratic Capacity Ceiling and Uniform Overload Collapse]
+\label{thm:quad-cap}
+Consider $m\in\mathbb{N}$ symmetric features with $c>0$, $\gamma>0$, and uniform pairwise cross-talk $\kappa>0$ ($C_{kj}=\kappa$ for $k\neq j$). Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+\item $P_{\mathrm{sym}}(m) := c\,m\bigl(\gamma+\kappa(m-1)\bigr) = c\kappa m^2 + c(\gamma-\kappa)m$, with strictly linearly growing marginal cost $P_{\mathrm{sym}}(m+1)-P_{\mathrm{sym}}(m) = c(\gamma+2\kappa m)$.
+\item Whenever $\gamma\ge\kappa$, every feasible cardinality satisfies the \emph{sublinear square-root ceiling} $c\kappa m^2\le\Bnet$ (i.e.\ $m_{\max}\le\sqrt{\Bnet/(c\kappa)}$), strictly slower than naive linear capacity $\lfloor\Bnet/(c\gamma)\rfloor$.
+\item \emph{Uniform overload collapse:} Under continuous-time availability dynamics $\dot a_k = u_k(1-a_k)-\gamma_{\mathrm{eff}} a_k$ (steady state $a(u)=u/(u+\gamma_{\mathrm{eff}})$, strictly increasing in $u\ge 0$), if $m>m_{\max}$ features share $\Bnet < m\,P_{\mathrm{req}}$ uniformly, each receives rate $u=\Bnet/(mc)<P_{\mathrm{req}}/c$, forcing every feature's steady-state availability strictly below target: $a(\Bnet/(mc)) < a(P_{\mathrm{req}}/c)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $cm(\gamma+\kappa(m-1))$ yields~(i). If $\gamma\ge\kappa$ and $m\ge 0$, then $c(\gamma-\kappa)m\ge 0$, so $c\kappa m^2\le P_{\mathrm{sym}}(m)\le\Bnet$, proving~(ii). For~(iii), $a(u_2)-a(u_1)=\gamma_{\mathrm{eff}}(u_2-u_1)/((u_1+\gamma_{\mathrm{eff}})(u_2+\gamma_{\mathrm{eff}}))>0$ for $0\le u_1<u_2$, and $\Bnet<mP_{\mathrm{req}}$ implies $\Bnet/(mc)<P_{\mathrm{req}}/c$.
+\end{proof}
+
+\begin{theorem}[Loading-vs.-Holding Crossover Horizon and Discrete-Time Exit Certificate]
+\label{thm:crossover-exit}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{Exact loading-vs.-holding crossover:} Compare two functionally equivalent encodings $A$ ($\Wload_A<\Wload_B$, $P_A>P_B$) and $B$ ($\Wload_B>\Wload_A$, $P_B<P_A$). Encoding $B$ strictly dominates $A$ in total horizon energy $E_{\mathrm{tot}}$ if and only if
+\begin{equation}
+T \;>\; T^\star := \frac{\Wload_B - \Wload_A}{P_A - P_B} \;>\; 0.
+\end{equation}
+\item \emph{Discrete-time geometric decay and Bernoulli rational exit bound:} Under unmaintained binary relaxation $p_{n+1}=(1-\lambda)p_n+\lambda\pi_B$ with $\lambda\in(0,1)$, starting at $p_0>1-\varepsilon>\pi_B$ (margins $m_0:=p_0-\pi_B>m_\varepsilon:=1-\varepsilon-\pi_B>0$), we have $p_n-\pi_B=(1-\lambda)^n m_0$. Moreover, for every integer horizon $N$ satisfying
+\begin{equation}
+\label{eq:bernoulli-exit}
+N \;>\; \frac{1-\lambda}{\lambda}\left(\frac{m_0}{m_\varepsilon}-1\right),
+\end{equation}
+unmaintained occupancy strictly exits the availability manifold ($p_N < 1-\varepsilon$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) rearranges $\Wload_B+TP_B<\Wload_A+TP_A \iff \Wload_B-\Wload_A < T(P_A-P_B)$ and divides by $P_A-P_B>0$. For~(ii), induction gives $p_n-\pi_B=(1-\lambda)^n m_0$. Set $d:=\lambda/(1-\lambda)>0$, so $(1-\lambda)(1+d)=1$. By Bernoulli's inequality, $(1+d)^N \ge 1+Nd$. Condition~\eqref{eq:bernoulli-exit} states $m_0/m_\varepsilon < 1+Nd \le (1+d)^N$, hence $(1-\lambda)^N m_0 < (1-\lambda)^N(1+d)^N m_\varepsilon = m_\varepsilon$, proving $p_N-\pi_B<m_\varepsilon$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_capacity_collapse.pdf}
+\caption{(a)~Sublinear coupled capacity $m_{\max}(\Bnet)$ ($\kappa=1/2$) versus naive additive linear capacity ($\kappa=0$) for $c=1,\gamma=2$, shading the overload collapse zone where additive cuts falsely predict feasibility (Theorem~\ref{thm:quad-cap}). (b)~Loading-vs.-holding total energy $E_{\mathrm{tot}}(T)$ for Encoding~$A$ ($W_A=1,P_A=5$) and Encoding~$B$ ($W_B=7,P_B=2$), displaying the exact crossover $T^\star=2$ (Theorem~\ref{thm:crossover-exit}(i)).}
+\label{fig:capacity-collapse}
+\end{figure}
+
+\section{Exact KKT Water-Filling Pareto Frontier and Sharp Availability Extinction}
+\label{sec:kkt}
+
+Beyond binary feasibility cuts, finite-budget agents allocate continuous maintenance power $P_k = c_k u_k$ across heterogeneous features of varying task utility $w_k>0$ and fragility $\gamma_k>0$. We now prove that optimal resource allocation induces a \emph{hard, sharp phase boundary} separating active features from identically extinct features—giving an exact mathematical theorem for the \emph{maintenance-feasibility bias}.
+
+Consider the continuous-time steady-state availability $a_k(u_k):=\frac{u_k}{u_k+\gamma_k}\in[0,1)$ (exact stationary solution of $\dot a_k = u_k(1-a_k)-\gamma_k a_k$) and the resource-allocation program
+\begin{equation}
+\label{eq:kkt-program}
+V^\star(\Bnet) := \max_{u\in\mathbb{R}_{\ge 0}^M}\; \sum_{k=1}^{M} w_k\,\frac{u_k}{u_k+\gamma_k}
+\qquad\text{subject to}\qquad
+\sum_{k=1}^{M} c_k u_k \;\le\; \Bnet,
+\end{equation}
+with $w_k, c_k, \gamma_k > 0$ and $\Bnet > 0$. Define each feature's \emph{maintenance-efficiency index} $\rho_k := \frac{w_k}{c_k\gamma_k}$ ($\mathrm{W}^{-1}$) and order features so that $\rho_1 \ge \rho_2 \ge \dots \ge \rho_M > 0$.
+
+\begin{theorem}[Global Optimality of KKT Water-Filling and Piecewise-Rational Pareto Frontier]
+\label{thm:kkt}
+Define the critical entry budgets $B_{\mathrm{crit}}(1):=0$ and, for $r\in\{2,\dots,M\}$,
+\begin{equation}
+\label{eq:B-crit}
+B_{\mathrm{crit}}(r) := \sum_{j=1}^{r-1} c_j\gamma_j\left(\sqrt{\frac{\rho_j}{\rho_r}} - 1\right),
+\end{equation}
+with $B_{\mathrm{crit}}(M+1):=+\infty$. For any $\Bnet \in (B_{\mathrm{crit}}(r), B_{\mathrm{crit}}(r+1)]$ ($r\in\{1,\dots,M\}$), let $A:=\{1,\dots,r\}$ be the active set, set $r_j:=\sqrt{w_j c_j \gamma_j}$, and define the unique shadow price $\mu^\star(\Bnet) > 0$ via
+\begin{equation}
+\label{eq:sqrt-mu}
+\sqrt{\mu^\star(\Bnet)} := \frac{\sum_{j=1}^{r} r_j}{\Bnet + \sum_{j=1}^{r} c_j\gamma_j}.
+\end{equation}
+Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{Exact water-filling allocation and sharp cutoff:} The unique global maximizer $u^\star$ of~\eqref{eq:kkt-program} is
+\begin{equation}
+u_k^\star = \max\!\left(0,\;\frac{r_k}{c_k\sqrt{\mu^\star}} - \gamma_k\right),
+\qquad
+a_k^\star = \max\!\left(0,\;1 - \sqrt{\frac{c_k\gamma_k\mu^\star}{w_k}}\right).
+\end{equation}
+In particular, $u_k^\star>0$ iff $\rho_k>\mu^\star(\Bnet)$ ($k\in A$), while every feature with $\rho_k\le\mu^\star(\Bnet)$ ($k\notin A$) receives \emph{identically zero} maintenance power and suffers complete availability extinction ($u_k^\star=0, a_k^\star=0$).
+\item \emph{Closed-form concave Pareto frontier:} The optimal value equals
+\begin{equation}
+\label{eq:V-star}
+V^\star(\Bnet) = \sum_{j=1}^{r} w_j - \frac{\left(\sum_{j=1}^{r} \sqrt{w_j c_j \gamma_j}\right)^2}{\Bnet + \sum_{j=1}^{r} c_j\gamma_j},
+\end{equation}
+satisfying the exact envelope identity $\frac{dV^\star}{d\Bnet}=\mu^\star(\Bnet)>0$ and strict concavity $\frac{d^2 V^\star}{d\Bnet^2} = -\frac{2\mu^\star}{\Bnet+\sum_{j\le r}c_j\gamma_j}<0$ on each phase interval.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We certify global optimality purely algebraically (zero calculus, matching our Lean~4 proof). Set $s_k:=r_k\sqrt{\mu^\star}$ so $s_k^2 = w_k c_k \gamma_k \mu^\star$.
+\emph{Active features ($k\in A$):} By definition of $B_{\mathrm{crit}}(r)<\Bnet$, $\sqrt{\mu^\star} < \sqrt{\rho_r} \le \sqrt{\rho_k}$, so $u_k^\star = s_k/(c_k\mu^\star)-\gamma_k > 0$. For any $u_k\ge 0$, rewrite
+\[
+w_k\frac{u_k}{u_k+\gamma_k} - \mu^\star c_k u_k
+= w_k + \mu^\star c_k \gamma_k - \left(\frac{w_k\gamma_k}{u_k+\gamma_k} + \mu^\star c_k(u_k+\gamma_k)\right).
+\]
+Since both terms in parentheses are positive with product $w_k c_k \gamma_k \mu^\star = s_k^2$, AM--GM yields $\frac{w_k\gamma_k}{u_k+\gamma_k} + \mu^\star c_k(u_k+\gamma_k)\ge 2s_k$, with equality iff $u_k=u_k^\star$.
+\emph{Inactive features ($k\notin A$):} Since $\Bnet\le B_{\mathrm{crit}}(r+1)$, $\rho_k\le\mu^\star$, i.e.\ $w_k\le \mu^\star c_k\gamma_k$. Hence for every $u_k\ge 0$,
+\[
+w_k\frac{u_k}{u_k+\gamma_k} - \mu^\star c_k u_k
+= -\frac{u_k\bigl(\mu^\star c_k(u_k+\gamma_k)-w_k\bigr)}{u_k+\gamma_k} \;\le\; 0,
+\]
+with equality at $u_k^\star=0$. Summing over $k=1,\dots,M$ and using budget saturation $\sum_{k=1}^M c_k u_k^\star = \sum_{j=1}^r (r_j/\sqrt{\mu^\star} - c_j\gamma_j) = \Bnet$ together with $\sum_k c_k u_k\le \Bnet$ gives $V(u)\le V(u^\star)$ for every feasible $u\ge 0$. Substituting $a_j^\star = 1 - \sqrt{\mu^\star}r_j/w_j$ into $\sum_{j\le r}w_j a_j^\star$ immediately yields~\eqref{eq:V-star}.
+\end{proof}
+
+\begin{corollary}[Formal Maintenance-Feasibility Bias and High-Weight Fragile Extinction]
+\label{cor:high-weight-drop}
+A feature with strictly higher task utility $w_k$ can be driven to identically zero optimal availability whenever its fragility $\gamma_k$ lowers $\rho_k=w_k/(c_k\gamma_k)$ below $\mu^\star(\Bnet)$:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{Exact 2-feature witness (Lean-certified):} With $w=(4,9)$, $c=(1,1)$, $\gamma=(1,9)$ ($\rho_1=4,\rho_2=1$) and $\Bnet=1/2$, Feature~2 has strictly larger task weight ($w_2=9>4=w_1$) yet at $\mu^\star=16/9>\rho_2=1$ the unique global optimum is $u^\star=(1/2,0)$ ($a_1^\star=1/3, a_2^\star=0, V^\star=4/3$).
+\item \emph{Exact 4-feature phase table:} For $w=(16,9,4,16)$, $c=(1,1,1,1)$, $\gamma=(1,1,1,16)$ ($\rho=(16,9,4,1)$), the critical entry budgets are $B_{\mathrm{crit}}=(0, 1/3, 3/2, 6)$. Feature~4 carries the maximum task weight ($w_4=16$), yet remains identically extinct ($a_4^\star=0$) across the entire budget interval $\Bnet\in[0,6]$ (Figure~\ref{fig:kkt}(a); verified zero-float in Suite~5).
+\end{enumerate}
+\end{corollary}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_kkt_waterfilling.pdf}
+\caption{(a)~Exact 4-feature KKT water-filling availability curves $a_k^\star(\Bnet)$ for $w=(16,9,4,16)$, $\gamma=(1,1,1,16)$, showing sharp rational phase-transition thresholds $B_{\mathrm{crit}}=1/3, 3/2, 6$ and complete extinction of high-weight fragile Feature~4 for $\Bnet\le 6$ (Theorem~\ref{thm:kkt}, Corollary~\ref{cor:high-weight-drop}). (b)~Competitor-drop discriminator (Theorem~\ref{thm:discriminator}): at fixed local noise $\gamma_1=1$, adding a higher-efficiency competitor depresses $a_1^\star$ from $2/3$ to $1/4$ at $\Bnet=2$ and to $0$ for $\Bnet\le 1$.}
+\label{fig:kkt}
+\end{figure}
+
+\section{Encoding-Map Active Inference, Dimensional Calibration, and Discrete Duality Gaps}
+\label{sec:encoding}
+
+Referees of \texttt{v1} rightly objected that writing $\mathbb{E}_\pi[\Fvar(q)]+\lambda\Pmaint(q,\pi)$ directly on abstract variational beliefs $(q,\pi)$ is both mathematically ill-posed (because distinct physical implementations of the same belief incur different holding powers) and dimensionally inconsistent (adding dimensionless nats to Watts or heterogeneous effort proxies). We resolve both issues completely.
+
+\begin{definition}[Belief-to-Substrate Encoding Map and Calibrated Variational Objective]
+\label{def:encoding-map}
+Let $\Qcal\subseteq\Delta(\mathcal{S})$ be a space of recognition beliefs over latent variables $\mathcal{S}$, $\Pi$ a policy set, and $\Mcal_{\mathrm{sub}}$ the space of physical substrate states on $(\Xcal,Q,\pi)$. A \emph{belief-to-substrate encoding map} is an explicit map $\Phi:\Qcal\times\Pi\to\Mcal_{\mathrm{sub}}$ assigning each belief--policy pair a physical implementation $\mu=\Phi(q,\pi)$ with well-defined maintenance power $\Pmaint(\Phi(q,\pi))$ ($\mathrm{W}=\mathrm{J\,s}^{-1}$). Over a decision horizon $T>0$ ($\mathrm{s}$) with inverse-energy conversion scale $\beta_{\mathrm{eff}}>0$ ($\mathrm{J}^{-1}$, e.g.\ $\beta_{\mathrm{eff}}=(\kBT)^{-1}$ in Tier~I or $E_{\mathrm{op}}^{-1}$ in Tier~II) and dimensionless multiplier $\tilde\lambda\ge 0$, the \emph{dimensionally calibrated variational objective} (in dimensionless nats) is
+\begin{equation}
+\label{eq:calibrated-fep}
+\mathcal{J}_\Phi(q,\pi;\tilde\lambda,T) := \Fvar(q,\pi) + \bigl(\tilde\lambda\,\beta_{\mathrm{eff}}\,T\bigr)\Pmaint\bigl(\Phi(q,\pi)\bigr),
+\end{equation}
+or equivalently $J_\lambda(\Phi(q,\pi)):=\Fvar(q,\pi)+\lambda\Pmaint(\Phi(q,\pi))$ where $\lambda:=\tilde\lambda\beta_{\mathrm{eff}}T$ carries explicit units $\mathrm{W}^{-1}=\mathrm{s\,J}^{-1}$. Over an admissible encoder family $\mathcal{E}$, the \emph{encoding-infimum maintenance power} $\Pmaint^\star(q,\pi;\mathcal{E}):=\inf_{\Phi\in\mathcal{E}}\Pmaint(\Phi(q,\pi))$ is well-defined and satisfies $\Pmaint^\star(q,\pi;\mathcal{E})\le\Pmaint(\Phi(q,\pi))$ for every $\Phi\in\mathcal{E}$.
+\end{definition}
+
+\begin{theorem}[Encoding Non-Invariance Obstruction and Dimensional Scale Invariance]
+\label{thm:encoding}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{Encoding non-invariance obstruction:} There exist two lossless encodings $\Phi_1,\Phi_2$ of the identical belief $q$ ($\Fvar(\Phi_1)=\Fvar(\Phi_2)=1/2$, same macrostate occupancy $p=3/4$ over prior $\pi_B=1/2$) implemented respectively on an active leaky register ($\gamma=1$) and a passively protected register ($\gamma=0$), such that $\Pmaint(\Phi_1)=4(3/4-1/2)^2=1/4>0=\Pmaint(\Phi_2)$. Hence no well-defined functional $\Pmaint(q,\pi)$ exists on abstract beliefs without specifying $\Phi$ or an encoder family $\mathcal{E}$.
+\item \emph{Dimensional scale invariance:} Under any positive rescaling of energy units by $\alpha>0$ and time units by $\tau>0$ ($\beta_{\mathrm{eff}}\mapsto\beta_{\mathrm{eff}}/\alpha$, $T\mapsto \tau T$, $\Pmaint\mapsto(\alpha/\tau)\Pmaint$), the calibrated objective~\eqref{eq:calibrated-fep} is strictly invariant.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) follows directly from Theorem~\ref{thm:coarse-floor} for the leaky register ($\gamma=1$) versus $\gamma=0$ for the passively protected register. Part~(ii) is the exact cancellation $(\tilde\lambda(\beta_{\mathrm{eff}}/\alpha)(\tau T))((\alpha/\tau)P)=(\tilde\lambda\beta_{\mathrm{eff}}T)P$.
+\end{proof}
+
+\begin{theorem}[Revealed-Preference Monotonicity, Policy Switch, and Discrete Duality Gap]
+\label{thm:duality}
+Let $\mathcal{A}=\{e_i=(F_i,P_i)\}$ be a family of encoded policies with $F_i=\Fvar$ and $P_i=\Pmaint\ge 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{Revealed-preference monotonicity:} If $e^{(1)}$ minimizes $J_{\lambda_1}$ and $e^{(2)}$ minimizes $J_{\lambda_2}$ with $0\le\lambda_1<\lambda_2$, then $P^{(2)}\le P^{(1)}$ and $F^{(1)}\le F^{(2)}$.
+\item \emph{Exact policy-switch threshold:} Between a fragile accurate encoding $e_1$ and a robust encoding $e_2$ ($P_2<P_1$), $J_\lambda(e_2)<J_\lambda(e_1) \iff \lambda > \lambda_{\mathrm{sw}}:=(F_2-F_1)/(P_1-P_2)$. If $F_1=F_2$, then $e_2$ strictly dominates $e_1$ for every $\lambda>0$ and remains feasible on $B\in[P_2,P_1)$ (formal maintenance-feasibility bias).
+\item \emph{Weak duality and discrete non-convex duality-gap witness:} For every $\lambda\ge 0$ and budget-feasible $e$ ($P\le B$), $F\ge\inf_{e'\in\mathcal{A}} J_\lambda(e')-\lambda B$. On discrete encoding libraries, however, hard budget caps and linear penalties are \emph{not equivalent}: for $e_1=(1,10)$, $e_m=(4,6)$, $e_2=(5,2)$ under hard budget $B=7$, $e_m$ is the unique budget-feasible global minimizer ($P_m=6\le 7<10$, $F_m=4<5$), yet for \emph{every} $\lambda\ge 0$, $\min(J_\lambda(e_1),J_\lambda(e_2)) < J_\lambda(e_m)$ (with exact Lagrangian duality gap $\Delta = 4 - 5/2 = 3/2$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Adding $F^{(1)}+\lambda_1 P^{(1)}\le F^{(2)}+\lambda_1 P^{(2)}$ and $F^{(2)}+\lambda_2 P^{(2)}\le F^{(1)}+\lambda_2 P^{(1)}$ gives $(\lambda_2-\lambda_1)(P^{(1)}-P^{(2)})\ge 0$, hence $P^{(2)}\le P^{(1)}$, and then $F^{(2)}-F^{(1)}\ge\lambda_1(P^{(1)}-P^{(2)})\ge 0$. Part~(ii) is immediate algebra. For~(iii), weak duality follows from $F+\lambda P\ge\inf J_\lambda$ and $\lambda P\le\lambda B$. For the 3-encoding witness, if $\lambda<1/2$ then $J_\lambda(e_m)-J_\lambda(e_1)=3-4\lambda>1>0$; if $\lambda\ge 1/2$ then $J_\lambda(e_m)-J_\lambda(e_2)=4\lambda-1\ge 1>0$. The dual optimum is attained at $\lambda_{\mathrm{sw}}=1/2$ with value $(1+5)-(1/2)\cdot 7=5/2<4$, giving exact gap $\Delta=3/2$.
+\end{proof}
+
+\begin{corollary}[Operational Global Workspace Broadcast Latency Feasibility]
+\label{cor:gw-broadcast}
+In a discrete-time broadcast architecture~\cite{baars1988cognitive,dehaene2001towards,dehaene2014consciousness} requiring $N_{\mathrm{bc}}$ steps to route a feature from local encoding to global report with margin $m_\varepsilon$, if $N_{\mathrm{bc}}>\frac{1-\lambda}{\lambda}(\frac{m_0}{m_\varepsilon}-1)$, then by Theorem~\ref{thm:crossover-exit}(ii) no unmaintained state can sustain broadcast availability ($p_{N_{\mathrm{bc}}}<1-\varepsilon$); active maintenance is mathematically necessary for access stability.
+\end{corollary}
+
+\section{Four-Regime Separation Theorem and Explicit Retraction of v1 Section~4.5}
+\label{sec:regimes}
+
+In \texttt{v1} (Section~3.1, Section~4.5, and Appendix~A.1), it was claimed that the \emph{free-baseline regime} (stationary coarse-grained populations, where population-maintenance baseline power vanishes so $P_{\mathrm{extra}}=P_{\min}$) and the \emph{passive-stability limit} (vanishing loss rate of the target feature) are ``the same statement seen from two sides.'' \textbf{We hereby explicitly retract that claim as mathematically false.} The two properties are logically independent: all four truth-table cells are nonempty, as established below.
+
+\begin{theorem}[Four-Regime Separation Theorem]
+\label{thm:four-regime}
+Consider a coarse-grained partition $\mathcal{B}=\{B_1,B_2\}$ of microstates with population drift $\dot p:=\frac{d}{dt}\mu_t(B_1)\big|_{t=0}$ and a refined target feature $h$ with uncontrolled loss rate $\dot h_{\mathrm{loss}}$. Define:
+\[
+\mathrm{(FB)}\;\text{Free-Baseline}:\; \dot p = 0,
+\qquad\qquad
+\mathrm{(PS)}\;\text{Passive Stability}:\; \dot h_{\mathrm{loss}} = 0.
+\]
+Neither $(\mathrm{FB})\Rightarrow(\mathrm{PS})$ nor $(\mathrm{PS})\Rightarrow(\mathrm{FB})$ holds in general. Specifically, all four regimes $(\mathrm{FB},\mathrm{PS})\in\{\mathrm{T},\mathrm{F}\}^2$ are realized by explicit finite-dimensional witnesses on the four-state block-reversible chain $\Xcal=\{0,1\}\sqcup\{2,3\}$ ($\pi_i=1/4$, intra-block rate $\gamma_{\mathrm{in}}$, inter-block rate $\gamma_{\mathrm{out}}$, population drift $\dot p=\gamma_{\mathrm{out}}(\mu(B_2)-\mu(B_1))$, and intra-block parity $h=\mu_0-\mu_1$ with loss rate $\dot h_{\mathrm{loss}}=2\gamma_{\mathrm{in}}h$):
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{Regime $(\mathrm{T},\mathrm{T})$ (True Passive Stability):} $\mu=(1/4,1/4,1/4,1/4)$, $\gamma_{\mathrm{in}}=\gamma_{\mathrm{out}}=1$: $\dot p=0$, $\dot h_{\mathrm{loss}}=0$, $\sigma(\mu)=0$.
+\item \emph{Regime $(\mathrm{T},\mathrm{F})$ (Refutation of \texttt{v1} Section~4.5):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \emph{Classical 4-state witness:} $\mu=(2/5,1/10,1/4,1/4)$, $\gamma_{\mathrm{in}}=\gamma_{\mathrm{out}}=1$. Macrostate populations are stationary ($\mu(B_1)=\mu(B_2)=1/2\implies\dot p=0$, exact free-baseline), yet intra-block parity $h=3/10$ decays at rate $\dot h_{\mathrm{loss}}=3/5>0$ with density ratio $\rho_0/\rho_1=(8/5)/(2/5)=4=2^2$ and strictly positive entropy production $\sigma(\mu)=\frac{3}{5}\ln 2 > \frac{2}{5} > 0$.
+  \item \emph{Quantum pure-dephasing witness (matching~\cite{eriksson2025cmwt}):} Qubit state $\rho=\bigl(\begin{smallmatrix}1/2 & c\\ c & 1/2\end{smallmatrix}\bigr)$ with $c=1/4$ under pure dephasing $\mathcal{L}(\rho)=\frac{\Gamma_\phi}{2}(Z\rho Z-\rho)$ ($\Gamma_\phi=1$) has stationary diagonal populations ($\dot p=0$, free-baseline), yet coherence decays at rate $\dot C_{\mathrm{loss}}=\frac{1}{2}\ln 3 > 2\Gamma_\phi C(\rho) > 4c^2 = 1/4 > 0$.
+  \end{itemize}
+\item \emph{Regime $(\mathrm{F},\mathrm{T})$ (Decoupled Protected Feature on Non-Stationary Substrate):} $\mu=(3/8,3/8,1/8,1/8)$, $\gamma_{\mathrm{in}}=0$, $\gamma_{\mathrm{out}}=1$: macrostate populations drift ($\dot p=-1/2\neq 0$), yet intra-block parity is passively protected ($\dot h_{\mathrm{loss}}=0$).
+\item \emph{Regime $(\mathrm{F},\mathrm{F})$ (Generic Active Maintenance):} $\mu=(1/2,1/4,1/8,1/8)$, $\gamma_{\mathrm{in}}=\gamma_{\mathrm{out}}=1$: $\dot p=-1/2\neq 0$ and $\dot h_{\mathrm{loss}}=1/2>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct rational arithmetic verifies $\dot p$ and $\dot h_{\mathrm{loss}}$ in all four cases. In Case~(2), $\rho_0=8/5$, $\rho_1=2/5$, $u=\sqrt{\rho_0/\rho_1}=2$, and Lemma~\ref{lem:log-hellinger} ($M=0, t=1/3$) certifies $\sigma(\mu)=\frac{1}{4}(6/5)\ln 4 = \frac{3}{5}\ln 2 > \frac{1}{4}(6/5)(4/3) = 2/5 > 0$. Each witness is machine-checked in \texttt{MarkovMaintenanceBounds.lean}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_encoding_duality_regimes.pdf}
+\caption{(a)~Discrete 3-encoding Pareto trade-off $(P_{\mathrm{maint}},F_{\mathrm{var}})$ demonstrating a strict duality gap $\Delta=3/2$ at hard budget $B=7$: intermediate encoding $e_m=(6,4)$ is uniquely budget-optimal yet strictly unreachable under every linear penalty $\lambda\ge 0$ (Theorem~\ref{thm:duality}(iii)). (b)~2$\times$2 Four-Regime Separation Diagram (Theorem~\ref{thm:four-regime}) explicitly highlighting the $(\mathrm{T},\mathrm{F})$ refutation of \texttt{v1} Section~4.5.}
+\label{fig:duality-regimes}
+\end{figure}
+
+\section{Operational Non-Tautological Protocols, Discriminator Theorem, and Scope Limitations}
+\label{sec:protocols}
+
+To address \texttt{v1}'s criticism that its predictions were qualitative, near-tautological, and confounded maintenance saturation with passive SNR loss, we specify an independent parameter-identification protocol and prove a quantitative discriminator theorem.
+
+\paragraph{Independent open-loop identification.}
+On any instrumented synthetic or neuromorphic agent (e.g., leaky stochastic SRAM registers, analog memristive crossbars, or noisy recurrent neural circuits), every parameter in Sections~\ref{sec:capacity}--\ref{sec:kkt} is measured \emph{prior to and independently of} closed-loop task failure:
+(1)~measure $\Pbase$ at idle rest; (2)~measure one-shot loading work $\Wload_k$ by integrating transient write power during state preparation; (3)~gate active refresh OFF after loading to measure open-loop free-decay rate $\gamma_k = \tau_k^{-1}$ from the exponential decay of readout log-odds; and (4)~measure closed-loop steady-state power draw $P_k = c_k u_k$ above $\Pbase$.
+
+\begin{theorem}[Active Maintenance Saturation vs.\ Passive SNR Competitor-Drop Discriminator]
+\label{thm:discriminator}
+Consider a target feature $1$ ($w_1,c_1,\gamma_1>0$) held at \emph{constant} local decay rate $\gamma_1$ and \emph{constant} initial encoding SNR under shared net budget $\Bnet>0$. Under a \emph{passive local-SNR null model} (no shared maintenance budget), introducing an unrelated competitor feature $0$ on a disjoint sensor/readout channel leaves $a_1$ invariant. Under the \emph{KKT maintenance-constrained model} (Theorem~\ref{thm:kkt}), introducing a higher-efficiency competitor feature $0$ with $\rho_0 > \mu^\star_{\mathrm{solo}}(\Bnet)$ strictly increases the shadow price ($\sqrt{\mu^\star_{\mathrm{joint}}} > \sqrt{\mu^\star_{\mathrm{solo}}}$) and strictly depresses target availability:
+\begin{equation}
+a_1^{\star,\mathrm{joint}}(\Bnet)
+= \max\!\left(0,\;1 - \sqrt{\mu^\star_{\mathrm{joint}}}\,\sqrt{\frac{c_1\gamma_1}{w_1}}\right)
+\;<\; a_1^{\star,\mathrm{solo}}(\Bnet).
+\end{equation}
+For the exact benchmark $w_1=4, c_1=1, \gamma_1=1$ ($\rho_1=4$) with competitor $w_0=16, c_0=1, \gamma_0=1$ ($\rho_0=16$), at $\Bnet=2$ availability drops from $a_1^{\star,\mathrm{solo}}=2/3$ to $a_1^{\star,\mathrm{joint}}=1/4$, and for all $\Bnet\le 1$ feature~$1$ undergoes complete extinction ($a_1^{\star,\mathrm{joint}}=0$ vs.\ $a_1^{\star,\mathrm{solo}}=\Bnet/(\Bnet+1)>0$; Figure~\ref{fig:kkt}(b)).
+\end{theorem}
+
+\begin{proof}
+With $S_r=\sum_{j\in A}r_j$, $S_{cg}=\sum_{j\in A}c_j\gamma_j$, and competitor $(r_0, c_0\gamma_0)$ satisfying $r_0/(c_0\gamma_0) = \sqrt{\rho_0} > S_r/(\Bnet+S_{cg}) = \sqrt{\mu^\star_{\mathrm{solo}}}$, cross-multiplying yields $r_0(\Bnet+S_{cg}) > S_r c_0\gamma_0$, which is algebraically equivalent to the strict mediant inequality
+\[
+\frac{S_r}{\Bnet+S_{cg}} \;<\; \frac{S_r+r_0}{\Bnet+S_{cg}+c_0\gamma_0} = \sqrt{\mu^\star_{\mathrm{joint}}}.
+\]
+Multiplying by $\sqrt{c_1\gamma_1/w_1}>0$ strictly lowers $1-\sqrt{\mu^\star}\sqrt{c_1\gamma_1/w_1}$. Direct substitution at $\Bnet=2$ gives $\sqrt{\mu^\star_{\mathrm{solo}}}=2/3$, $a_1^{\star,\mathrm{solo}}=2/3$, and $\sqrt{\mu^\star_{\mathrm{joint}}}=6/4=3/2$, $a_1^{\star,\mathrm{joint}}=1-3/4=1/4$.
+\end{proof}
+
+In addition, sweeping readout delay $T$ across the open-loop-predicted crossover $T^\star=(\Wload_B-\Wload_A)/(P_A-P_B)$ (Theorem~\ref{thm:crossover-exit}(i)) yields a zero-free-parameter sign flip in energy-optimal encoding preference, directly testable in synthetic and neuromorphic hardware without circularity.
+
+\paragraph{Honest scope, demarcation, and explicit non-claims.}
+We enforce a strict three-tier epistemic boundary:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{Proved mathematical results (Sections~\ref{sec:classical-bounds}--\ref{sec:protocols}):} All theorems, bounds, duality gaps, and regime separations hold rigorously for the specified finite-state Markov, coupled-budget, KKT water-filling, and encoding-map active-inference models.
+\item \emph{Direct engineering domain:} Synthetic RL/active-inference agents and neuromorphic hardware with metered power caps $\Pavail$, resting power $\Pbase$, and open-loop decay rates $\gamma_k$.
+\item \emph{Unverified biological/cognitive hypotheses:} Analogies to persistent versus activity-silent working memory~\cite{mongillo2008synaptic,stokes2015activity}, cortical resting versus signaling ATP budgets~\cite{attwell2001energy}, and Global Workspace broadcast stability~\cite{baars1988cognitive,dehaene2001towards,dehaene2014consciousness} remain \emph{external empirical hypotheses}. No empirical neuroscience or psychophysics dataset is analyzed here.
+\end{enumerate}
+\emph{Explicit non-claims:} We do not propose quantum collapse mechanisms, do not derive the Born rule, do not posit quantum coherence in biological brains, and make no claims concerning phenomenological consciousness or qualia~\cite{chalmers1995facing,chalmers1996conscious,tononi2016iit}.
+
+\section{Formal Verification Architecture and Exact Reproducibility}
+\label{sec:verification}
+
+Every theorem, inequality, and constructive counterexample in Sections~\ref{sec:classical-bounds}--\ref{sec:protocols} is verified through two independent, zero-float formal pipelines hosted in the public MIT repository \url{https://github.com/lluiseriksson/maintenance-constraint-availability-v2} (release tag \texttt{v1.0.0}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Standalone zero-Mathlib Lean~4.36.0 formalization (\texttt{lean/}):} Built over a polymorphic linearly ordered commutative field \texttt{OrdField F} (extending Lean~4 core's \texttt{Lean.Grind.Field}) instantiated constructively by exact rationals \texttt{QField}. All four modules (\texttt{OrderedFieldCore.lean}, \texttt{MarkovMaintenanceBounds.lean}, \texttt{MultiFeatureCapacity.lean}, \texttt{EncodingActiveInference.lean}) compile cleanly under \texttt{-DwarningAsError=true} with 0 \texttt{sorry}, 0 warnings, and 0 \texttt{native\_decide}. Running \texttt{lean/AuditAxioms.lean} certifies that all \textbf{57} headline declarations depend strictly on standard Lean~4 axioms within \texttt{[propext, Classical.choice, Quot.sound]} (Table~\ref{tab:lean-xref}).
+\item \emph{AST-audited zero-float exact Python/SymPy suite (\texttt{src/}, \texttt{tests/}):} \texttt{src/ast\_zero\_float\_audit.py} inspects every AST node across \texttt{src/} and \texttt{tests/} and enforces strictly zero float literals, complex literals, \texttt{float()} casts, \texttt{.evalf()} calls, or floating-point library imports. \texttt{src/exact\_verify.py} runs 7 exact rational/symbolic verification suites (producing \texttt{data/exact\_certificates.json}), and \texttt{pytest -W error} passes 8/8 tests.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Theorem-to-Lean~4.36.0 cross-reference for key headline declarations (subset of all 57 axiom-audited declarations in \texttt{lean/AuditAxioms.lean}, verified with zero \texttt{sorry}, zero warnings, and zero forbidden axioms).}
+\label{tab:lean-xref}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{1.9cm}p{4.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean Module} & \textbf{Audited Headline Declaration(s)} \\
+\midrule
+Field core \& \texttt{QField} & \texttt{OrderedFieldCore.lean} & \texttt{QField.instOrdFieldQField}, \texttt{am\_gm\_sq}, \texttt{cauchy\_schwarz\_finSum}, \texttt{bernoulli\_ineq\_f} \\
+Lem.~\ref{lem:log-hellinger} & \texttt{OrderedFieldCore.lean} & \texttt{atanhTwicePartial\_mono}, \texttt{atanhTwicePartial\_ge\_linear}, \texttt{log\_hellinger\_partial\_sum\_bound} \\
+Thm.~\ref{thm:coarse-floor} & \texttt{OrderedFieldCore.lean}, \texttt{MarkovMaintenanceBounds.lean} & \texttt{brahmagupta\_fibonacci\_hellinger\_identity}, \texttt{hellinger\_ge\_sq\_diff}, \texttt{cauchy\_schwarz\_coarse\_graining\_block}, \texttt{coarse\_grained\_hellinger\_maintenance\_floor}, \texttt{coarse\_grained\_floor\_strictly\_positive} \\
+Thm.~\ref{thm:strong-conv} & \texttt{OrderedFieldCore.lean} & \texttt{strong\_convexity\_discrete\_kl\_step}, \texttt{strong\_convexity\_discrete\_pinsker\_floor}, \texttt{strong\_convexity\_continuous\_kl\_rate} \\
+Prop.~\ref{prop:two-tier} & \texttt{MarkovMaintenanceBounds.lean} & \texttt{two\_tier\_engineering\_floor}, \texttt{nonreversible\_flux\_maintenance\_bound} \\
+Thm.~\ref{thm:superadd} & \texttt{MultiFeatureCapacity.lean} & \texttt{coupled\_maintenance\_superadditivity}, \texttt{additive\_cut\_refutation\_witness} \\
+Thm.~\ref{thm:quad-cap} & \texttt{MultiFeatureCapacity.lean} & \texttt{symmetric\_coupled\_power\_quadratic}, \texttt{symmetric\_marginal\_cost\_linear\_growth}, \texttt{symmetric\_sublinear\_capacity\_ceiling}, \texttt{uniform\_overload\_collapse\_theorem} \\
+Thm.~\ref{thm:crossover-exit} & \texttt{MultiFeatureCapacity.lean} & \texttt{loading\_vs\_holding\_crossover\_iff}, \texttt{discrete\_decay\_geometric\_evolution}, \texttt{discrete\_exit\_time\_rational\_bound} \\
+Thm.~\ref{thm:kkt}, Cor.~\ref{cor:high-weight-drop} & \texttt{MultiFeatureCapacity.lean} & \texttt{kkt\_active\_feature\_amgm\_bound}, \texttt{kkt\_inactive\_feature\_zero\_optimal}, \texttt{kkt\_global\_waterfilling\_optimality}, \texttt{kkt\_closed\_form\_pareto\_value}, \texttt{kkt\_high\_weight\_fragile\_dropped\_witness} \\
+Thm.~\ref{thm:encoding} & \texttt{EncodingActiveInference.lean} & \texttt{encoding\_non\_invariance\_obstruction}, \texttt{dimensional\_calibration\_invariance}, \texttt{encoding\_infimum\_lower\_bound} \\
+Thm.~\ref{thm:duality}, Cor.~\ref{cor:gw-broadcast} & \texttt{EncodingActiveInference.lean} & \texttt{revealed\_preference\_power\_monotone}, \texttt{policy\_switch\_exact\_threshold\_iff}, \texttt{lagrangian\_weak\_duality\_bound}, \texttt{discrete\_pareto\_nonconvex\_duality\_gap\_witness}, \texttt{global\_workspace\_broadcast\_requires\_maintenance} \\
+Thm.~\ref{thm:four-regime} & \texttt{MarkovMaintenanceBounds.lean} & \texttt{regime\_TT\_equilibrium\_witness}, \texttt{regime\_TF\_refutes\_v1\_sec45\_classical\_4state}, \texttt{regime\_TF\_quantum\_pure\_dephasing}, \texttt{regime\_FT\_decoupled\_protected}, \texttt{regime\_FF\_generic\_active}, \texttt{four\_regime\_separation\_theorem} \\
+Thm.~\ref{thm:discriminator} & \texttt{MultiFeatureCapacity.lean} & \texttt{kkt\_discriminator\_competitor\_drop} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Exact reproducibility commands.}
+From the repository root (with Lean~4.36.0 via \texttt{elan} and Python~3.12 with \texttt{sympy} and \texttt{pytest}):
+\begin{verbatim}
+lake build
+lake env lean -DwarningAsError=true lean/AuditAxioms.lean
+python src/ast_zero_float_audit.py
+python src/exact_verify.py
+pytest -W error -v
+\end{verbatim}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

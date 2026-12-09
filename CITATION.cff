@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+title: "The Maintenance Constraint: Exact Resource-Feasibility Boundaries, Multi-Feature Collapse Thresholds, and Encoding-Map Trade-Offs for Finite-Budget Cognitive Availability"
+version: "2.0.0"
+date-released: "2026-12-09"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+identifiers:
+  - type: url
+    value: "https://airr.science/papers/ARR-2025-4MV7NKFB2G9KXV82/"
+repository-code: "https://github.com/lluiseriksson/maintenance-constraint-availability-v2"
+license: "MIT"
