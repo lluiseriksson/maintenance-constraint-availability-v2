@@ -11,7 +11,7 @@
     "classical_TF_pop_drift": "0",
     "classical_TF_sigma_exact": "3*log(2)/5",
     "classical_TF_sigma_rat_lower": "346617686907988864/833439363311058075",
-    "quantum_TF_cdot_rat_lower": "1541989106264611/2807157951037440"
+    "quantum_TF_cdot_rat_lower": "370077386492551697/1347435816497971200"
   },
   "suite_3_coupled_capacity_collapse": {
     "additive_refutation": {

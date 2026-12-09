@@ -2,7 +2,7 @@
 
 **Record ID:** `ARR-2025-4MV7NKFB2G9KXV82` (`v2`, December 9, 2026; `v1`: December 24, 2025)  
 **Author:** Lluis Eriksson — Independent Researcher, Östersund, Sweden (`editor@airr.science`)  
-**Repository:** [lluiseriksson/maintenance-constraint-availability-v2](https://github.com/lluiseriksson/maintenance-constraint-availability-v2) (`v1.0.0`, MIT)  
+**Repository:** [lluiseriksson/maintenance-constraint-availability-v2](https://github.com/lluiseriksson/maintenance-constraint-availability-v2) (`v1.0.1`, MIT)  
 **Canonical AIRR Page:** [https://airr.science/papers/ARR-2025-4MV7NKFB2G9KXV82/](https://airr.science/papers/ARR-2025-4MV7NKFB2G9KXV82/)
 
 ## Abstract

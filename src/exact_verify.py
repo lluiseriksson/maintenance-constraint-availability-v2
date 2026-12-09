@@ -215,16 +215,16 @@ def verify_suite_2_four_regime_separation() -> dict[str, Any]:
     assert sigma_tf_rat_low > Fraction(2, 5)  # Matches Lean 4 certified lower bound 2/5!
 
     # Quantum pure-dephasing witness for (FB=T, PS=F): rho = [[1/2, c], [c, 1/2]], c = 1/4, Gamma_phi = 1
-    # Coherence C(rho) = ln 2 - H_bin(1/2 + c) = (1/2 + c) ln(1 + 2c) + (1/2 - c) ln(1 - 2c)
-    # Loss rate C_dot_loss = 2 * Gamma_phi * c * ln((1 + 2c)/(1 - 2c)) = 2 * (1/4) * ln(3) = (1/2) ln(3)
+    # Under L(rho) = (Gamma_phi / 2)(Z rho Z - rho), dc/dt = -Gamma_phi * c.
+    # Coherence C(rho) = (1/2 + c) ln(1 + 2c) + (1/2 - c) ln(1 - 2c)
+    # Exact loss rate C_dot_loss = Gamma_phi * c * ln((1 + 2c)/(1 - 2c)) = (1/4) ln(3)
     c_q = Fraction(1, 4)
-    c_dot_low = Fraction(1, 2) * _exact_ln_lower_atanh(3, 1, 12)
-    # 2 * Gamma_phi * C(rho) <= 2 * Gamma_phi * (4 c^2 / (1 - 4 c^2))? Better: exact C(rho) upper bound
+    c_dot_low = Fraction(1, 4) * _exact_ln_lower_atanh(3, 1, 14)
     c_val_up = (
-        (Fraction(1, 2) + c_q) * _exact_ln_upper_atanh(3, 2, 12)
-        - (Fraction(1, 2) - c_q) * _exact_ln_lower_atanh(2, 1, 12)
+        (Fraction(1, 2) + c_q) * _exact_ln_upper_atanh(3, 2, 14)
+        - (Fraction(1, 2) - c_q) * _exact_ln_lower_atanh(2, 1, 14)
     )
-    assert c_dot_low > 2 * c_val_up > Fraction(1, 4)
+    assert c_dot_low > 2 * c_val_up > 4 * (c_q ** 2) == Fraction(1, 4)
 
     # Regime (FB=F, PS=T): mu = (3/8, 3/8, 1/8, 1/8), gamma_in = 0, gamma_out = 1
     mu_ft = [Fraction(3, 8), Fraction(3, 8), Fraction(1, 8), Fraction(1, 8)]

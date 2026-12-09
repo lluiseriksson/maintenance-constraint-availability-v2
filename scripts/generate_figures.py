@@ -112,7 +112,7 @@ def make_fig2_capacity_collapse() -> None:
 
     ax1.step(B, m_naive, where="post", color="#7f8c8d", lw=1.7, ls="--", label=r"Naive additive ($\kappa=0$): $\lfloor B/(c\gamma)\rfloor$")
     ax1.step(B, m_coupled, where="post", color="#1b4f72", lw=2.0, label=r"Exact coupled ($\kappa=1/2$): $m_{\max}(B)$")
-    ax1.plot(B, m_sqrt_ceil, color="#1e8449", lw=1.4, ls=":", label=r"Ceiling $\sqrt{B/(c\kappa)}$ (Thm. 2.2)")
+    ax1.plot(B, m_sqrt_ceil, color="#1e8449", lw=1.4, ls=":", label=r"Ceiling $\sqrt{B/(c\kappa)}$ (Thm. 3.3)")
     ax1.fill_between(B, m_coupled, m_naive, step="post", color="#b03a2e", alpha=0.12, label="Overload collapse zone")
     ax1.set_xlim(0, 100)
     ax1.set_ylim(0, 52)
@@ -221,7 +221,7 @@ def make_fig3_kkt_waterfilling() -> None:
     ax2.set_ylim(-0.03, 0.92)
     ax2.set_xlabel(r"Shared net budget $B_{\mathrm{net}}$ (fixed local noise $\gamma_1=1$)")
     ax2.set_ylabel(r"Target feature availability $a_1^\star$")
-    ax2.set_title(r"(b) Active Saturation vs. Passive SNR (Thm. 6.1)")
+    ax2.set_title(r"(b) Active Saturation vs. Passive SNR (Thm. 7.1)")
     ax2.legend(loc="upper left", frameon=False, fontsize=7.6)
     ax2.grid(True, alpha=0.25, ls=":")
 
@@ -251,7 +251,7 @@ def make_fig4_encoding_duality_regimes() -> None:
     ax1.set_ylim(0.5, 5.8)
     ax1.set_xlabel(r"Physical maintenance power $P_{\mathrm{maint}}(\Phi(q,\pi))$")
     ax1.set_ylabel(r"Variational free energy $F_{\mathrm{var}}(q,\pi)$ [nats]")
-    ax1.set_title(r"(a) Discrete Non-Convex Pareto Duality Gap (Thm. 4.2)")
+    ax1.set_title(r"(a) Discrete Non-Convex Pareto Duality Gap (Thm. 5.3)")
     ax1.legend(loc="lower left", frameon=False, fontsize=7.5)
     ax1.grid(True, alpha=0.25, ls=":")
 
@@ -270,7 +270,7 @@ def make_fig4_encoding_duality_regimes() -> None:
         (1, 1, "#fdedec", "#b03a2e", "Regime (T, F) — REFUTES v1 §4.5",
          r"$\mu=(\frac{2}{5},\frac{1}{10},\frac{1}{4},\frac{1}{4})$: $\dot p=0$" + "\n" + r"$\dot h=\frac{3}{5}>0,\ \sigma\geq\frac{2}{5}>0$" + "\n+ Qubit pure dephasing"),
         (0, 0, "#ebf5fb", "#1b4f72", "Regime (F, T)\nDecoupled Protected",
-         r"$\mu=(\frac{3}{8},\frac{3}{8},\frac{1}{8},\frac{1}{8}),\ \gamma_{\mathrm{in}}=0$" + "\n" + r"$\dot p=-\frac{1}{2}\neq 0,\ \dot h=0$"),
+         r"$\mathcal{X}_A\times\mathcal{X}_B$: $\gamma_A=0, \gamma_B=1$" + "\n" + r"$\dot p_B=-\frac{1}{2}\neq 0,\ h=\frac{1}{2},\ \dot h=0$"),
         (1, 0, "#fef9e7", "#b7950b", "Regime (F, F)\nGeneric Active",
          r"$\mu=(\frac{1}{2},\frac{1}{4},\frac{1}{8},\frac{1}{8})$" + "\n" + r"$\dot p=-\frac{1}{2},\ \dot h=\frac{1}{2}>0$"),
     ]
@@ -281,7 +281,7 @@ def make_fig4_encoding_duality_regimes() -> None:
         ax2.text(x0 + 0.5, y0 + 0.38, body, ha="center", va="center", fontsize=7.5, color="#222222")
     for sp_name in ["top", "right", "left", "bottom"]:
         ax2.spines[sp_name].set_visible(False)
-    ax2.set_title(r"(b) Four-Regime Separation Theorem (Thm. 5.1)")
+    ax2.set_title(r"(b) Four-Regime Separation Theorem (Thm. 6.1)")
 
     fig.tight_layout(w_pad=1.8)
     fig.savefig(OUT_DIR / "fig4_encoding_duality_regimes.pdf", bbox_inches="tight")

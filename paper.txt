@@ -77,14 +77,14 @@ index ρk = wk /(ck γk ) ≤ µ⋆ (Bnet ) drop identically to zero availabilit
 weight strictly exceeds that of surviving features (witnessed at w2 = 9 > w1 = 4).
 (iv) Well-Posed Encoding-Map Active Inference and Discrete Duality Gaps: Introducing an
 explicit belief-to-substrate encoding map Φ : Q × Π → Msub , we prove an encoding
-non-invariance obstruction (identical Fvar (q) yet P (Φ1 ) = 1/4 > 0 = P (Φ2 )), establish
-dimensional scale invariance of JΦ = Fvar + (λ̃βeff T )Pmaint (Φ) in dimensionless nats,
-prove revealed-preference monotonicity and the exact policy-switch threshold λsw = (F2 −
-F1 )/(P1 − P2 ), and construct a three-encoding witness demonstrating a strict duality gap
+non-invariance obstruction (identical Fvar (q) yet Pmaint (Φ1 ) ≥ 14 kB T > 0 = Pmaint (Φ2 )),
+establish dimensional scale invariance of JΦ = Fvar + (λ̃βeff T )Pmaint (Φ) in dimensionless
+nats, prove revealed-preference monotonicity and the exact policy-switch threshold λsw =
+(F2 − F1 )/(P1 − P2 ), and construct a three-encoding witness demonstrating a strict duality
 
 1
 
-(∆ = 3/2) where hard budget caps select an intermediate encoding unreachable by any
+gap (∆ = 3/2) where hard budget caps select an intermediate encoding unreachable by any
 linear penalty λ ≥ 0.
 (v) Four-Regime Separation Theorem (Explicit Retraction of v1 Section 4.5): We explicitly
 retract v1’s false equivalence between stationary-population free-baseline regimes and
@@ -99,7 +99,7 @@ All 57 headline algebraic, Markov, capacity, KKT, encoding-duality, and regime-s
 0 sorry, 0 warnings, 0 native_decide, axioms strictly within [propext, Classical.choice,
 Quot.sound]), paired with an AST-audited zero-float exact Fraction/SymPy verification suite
 (7/7 suites, 8/8 pytest -W error) in public MIT repository https://github.com/lluiser
-iksson/maintenance-constraint-availability-v2 (tag v1.0.0).
+iksson/maintenance-constraint-availability-v2 (tag v1.0.1).
 
 1
 
@@ -589,43 +589,40 @@ Pthermo ≥ kB T σ (Tier I, where kB T ≈ 4.28 × 10−21 J at 310 K). Practic
 scale Eop ≥ kB T ln 2 (Tier II: e.g., CMOS SRAM refresh Eop ∼ 10−15 J > 105 kB T ln 2;
 cortical synaptic/ATP signaling Eop ∼ 10−13 J > 107 kB T ln 2 [1]), yielding operational holding
 power Pop = Eop Rmaint ≥ (kB T ln 2) Rmaint .
-(ii) Non-reversible outward-flux bound: For any (possibly non-reversible) finite Markov generator
+(ii) Non-reversible outward-flux bound for discrete-reset controllers: For any (possibly nond
+reversible) finite Markov generator Q, maintaining dt
+µt (B) ≥ 0 against outward flux
 P
-d
-Q, maintaining dt
-µt (B) ≥ 0 against outward flux Jout (µ; B) := i∈B,j ∈B
-/ µi Qij and inward
 P
-flux Jin (µ; B) := i∈B,j∈B
-µ
-Q
-requires
-control
-restoration
-flux
-J
-i ij
-ctrl ≥ Jout − Jin , hence
+Jout (µ; B) := i∈B,j ∈B
+µi Qij requires control
+/ µi Qij and inward flux Jin (µ; B) :=
+i∈B,j∈B
 /
-Pop ≥ Eop max(0, Jout − Jin ).
+restoration flux Jctrl ≥ Jout − Jin . Under any discrete-reset architecture paying an energy
+cost Eop > 0 per reset event (for instance, full-bit irreversible refresh with Eop ≥ kB T ln 2;
+note that continuous near-equilibrium reversible feedback obeys the quadratic Tier I floor
+kB T σ = O((p − πB )2 ) rather than a linear O(p − πB ) bit-erasure cost), operational power
+satisfies Pop ≥ Eop max(0, Jout − Jin ).
 
-3
+6
+
+3
 
 Multi-Feature Operational Cut, Cross-Talk, and Capacity Collapse
 
 To remedy v1 Section 3.2’s underspecified single-feature cut, we formalize concurrent maintenance
 over a finite feature library F = {1, . . . , M } with explicit tolerances, holding horizons, resting
-6
-
-housekeeping power, and shared-substrate cross-talk.
+housekeeping power, and shared-substrate cross-talk.
 Definition 3.1 ((ε, T, Pavail , Pbase , C)-Operational Feasibility Cut). Each feature k ∈ F is specified
 by an intrinsic decay rate γk ≥ 0 (s−1 ), baseline prior πk ∈ (0, 1), one-shot loading work Wkload ≥ 0
-(J), error tolerance εk ∈ (0, 1 − πk ), required readout horizon Tk > 0 (s), and unit-rate holding cost
-ck (εk ) ≥ 0 (J, so ck γk has units of Watts J s−1 ). Pairwise interference on the shared substrate is
-modeled by a nonnegative cross-talk matrix C = (Ckj )k,j∈F (s−1 , Ckk = 0). When subset S ⊆ F
+(J), error tolerance εk ∈ (0, 1 − πk ), required readout horizon Tk > 0 (s), and unit-rate holding
+cost ck (εk ) ≥ 0 (J, so ck γk has units of Watts J s−1 ; concretely, ck (εk ) = 4kB T (1 − εk − πk )2 in
+the Tier I floor of Theorem 2.3, or ck (εk ) = Eop,k ψ(1 − εk , πk ) in Tier II). Pairwise interference
+on the shared substrate is modeled by a nonnegative cross-talk matrix C = (Ckj )k,j∈F (s−1 ,
+Ckk = 0). When subset S ⊆ F is concurrently held, feature k ∈ S experiences effective decay rate
 P
-is concurrently held, feature k ∈ S experiences effective decay rate γkeff (S) := γk + j∈S Ckj , and
-total active holding power is
+γkeff (S) := γk + j∈S Ckj , and total active holding power is
 Phold (S) :=
 
 X
@@ -700,16 +697,9 @@ cost Psym (m + 1) − Psym (m) = c(γ + 2κm).
 2
 (ii) Whenever γ ≥ κ, every
 p feasible cardinality satisfies the sublinear square-root ceiling cκm ≤
-Bnet (i.e. mmax ≤ Bnet /(cκ)), strictly slower than naive linear capacity ⌊Bnet /(cγ)⌋.
+Bnet (i.e. mmax ≤ Bnet /(cκ), strictly below the naive linear capacity ⌊Bnet /(cγ)⌋ for all
+budgets Bnet > cγ 2 /κ).
 
-(iii) Uniform overload collapse: Under continuous-time availability dynamics ȧk = uk (1−ak )−γeff ak
-(steady state a(u) = u/(u + γeff ), strictly increasing in u ≥ 0), if m > mmax features share
-Bnet < m Preq uniformly, each receives rate u = Bnet /(mc) < Preq /c, forcing every feature’s
-steady-state availability strictly below target: a(Bnet /(mc)) < a(Preq /c).
-Proof. Expanding cm(γ + κ(m − 1)) yields (i). If γ ≥ κ and m ≥ 0, then c(γ − κ)m ≥ 0, so cκm2 ≤
-Psym (m) ≤ Bnet , proving (ii). For (iii), a(u2 ) − a(u1 ) = γeff (u2 − u1 )/((u1 + γeff )(u2 + γeff )) > 0
-for 0 ≤ u1 < u2 , and Bnet < mPreq implies Bnet /(mc) < Preq /c.
-Theorem 3.4 (Loading-vs.-Holding Crossover Horizon and Discrete-Time Exit Certificate).
 7
 
 (b) Exact Loading-vs-Holding Crossover T
@@ -717,7 +707,7 @@ Theorem 3.4 (Loading-vs.-Holding Crossover Horizon and Discrete-Time Exit Certif
 (a) Sublinear Coupled Capacity Ceiling
 Naive additive (κ = 0): ⌊B/(cγ)⌋
 Exact coupled (κ = 1/2): mmax (B)
-Ceiling √ B/(cκ) (Thm. 2.2)
+Ceiling √ B/(cκ) (Thm. 3.3)
 Overload collapse zone
 
 40
@@ -792,6 +782,15 @@ capacity (κ = 0) for c = 1, γ = 2, shading the overload collapse zone where ad
 predict feasibility (Theorem 3.3). (b) Loading-vs.-holding total energy Etot (T ) for Encoding A
 (WA = 1, PA = 5) and Encoding B (WB = 7, PB = 2), displaying the exact crossover T ⋆ = 2
 (Theorem 3.4(i)).
+(iii) Uniform overload collapse: Let Preq := c(γ + κ(m − 1)) denote the per-feature power required to
+sustain target rate ureq = Preq /c against effective decay γeff = γ + κ(m − 1). Under continuoustime availability dynamics ȧk = uk (1 − ak ) − γeff ak (steady state a(u) = u/(u + γeff ), strictly
+increasing in u ≥ 0), if m > mmax features share Bnet < m Preq uniformly, each receives rate
+u = Bnet /(mc) < Preq /c, forcing every feature’s steady-state availability strictly below target:
+a(Bnet /(mc)) < a(Preq /c).
+Proof. Expanding cm(γ + κ(m − 1)) yields (i). If γ ≥ κ and m ≥ 0, then c(γ − κ)m ≥ 0, so cκm2 ≤
+Psym (m) ≤ Bnet , proving (ii). For (iii), a(u2 ) − a(u1 ) = γeff (u2 − u1 )/((u1 + γeff )(u2 + γeff )) > 0
+for 0 ≤ u1 < u2 , and Bnet < mPreq implies Bnet /(mc) < Preq /c.
+Theorem 3.4 (Loading-vs.-Holding Crossover Horizon and Discrete-Time Exit Certificate).
 (i) Exact loading-vs.-holding crossover: Compare two functionally equivalent encodings A (WAload <
 WBload , PA > PB ) and B (WBload > WAload , PB < PA ). Encoding B strictly dominates A in
 total horizon energy Etot if and only if
@@ -821,7 +820,9 @@ divides by PA − PB > 0. For (ii), induction gives pn − πB = (1 − λ)n m0 
 (1 − λ)(1 + d) = 1. By Bernoulli’s inequality, (1 + d)N ≥ 1 + N d. Condition (13) states m0 /mε <
 1 + N d ≤ (1 + d)N , hence (1 − λ)N m0 < (1 − λ)N (1 + d)N mε = mε , proving pN − πB < mε .
 
-4
+8
+
+4
 
 Exact KKT Water-Filling Pareto Frontier and Sharp Availability
 Extinction
@@ -836,35 +837,34 @@ Consider the continuous-time steady-state availability ak (uk ) := uku+γ
 ∈ [0, 1) (exact stationary
 k
 solution of ȧk = uk (1 − ak ) − γk ak ) and the resource-allocation program
+V ⋆ (Bnet ) := max
+
 M
 X
 
-uk
-V (Bnet ) := max
+u∈RM
+≥0 k=1
+
 wk
+
+uk
+uk + γk
+
 M
-u
-u∈R≥0 k=1
-k + γk
-⋆
+X
 
 subject to
 
-M
-X
-k=1
-
-8
+(14)
 
 ck uk ≤ Bnet ,
 
-(14)
+k=1
 
-k
+k
 with wk , ck , γk > 0 and Bnet > 0. Define each feature’s maintenance-efficiency index ρk := cw
 k γk
-−1
-(W ) and order features so that ρ1 ≥ ρ2 ≥ · · · ≥ ρM > 0.
+(W−1 ) and order features so that ρ1 ≥ ρ2 ≥ · · · ≥ ρM > 0.
 
 Theorem 4.1 (Global Optimality of KKT Water-Filling and Piecewise-Rational Pareto Frontier).
 Define the critical entry budgets Bcrit (1) := 0 and, for r ∈ {2, . . . , M },
@@ -894,9 +894,9 @@ Pr
 q
 j=1 rj
 P
-µ⋆ (Bnet ) :=
 .
 (16)
+µ⋆ (Bnet ) :=
 Bnet + rj=1 cj γj
 Then:
 (i) Exact water-filling allocation and sharp cutoff: The unique global maximizer u⋆ of (14) is
@@ -905,9 +905,9 @@ s
 rk
 u⋆k = max 0, √ ⋆ − γk ,
 ck µ
-
-
 
+
+
 
 a⋆k = max
 
@@ -936,7 +936,13 @@ X
 2
 √
 r
-j=1 wj cj γj
+w
+c
+γ
+j
+j
+j
+j=1
 P
 ,
 Bnet + rj=1 cj γj
@@ -984,11 +990,11 @@ Set sk := rk µ⋆ so s2k = wk ck γk µ⋆ . Active features (k ∈ A): By defi
 √ ⋆ √
 √
 µ < ρr ≤ ρk , so u⋆k = sk /(ck µ⋆ ) − γk > 0. For any uk ≥ 0, rewrite
-wk
-
 uk
+wk
 − µ⋆ ck uk = wk + µ⋆ ck γk −
 uk + γk
+9
 
 
 
@@ -996,45 +1002,6 @@ wk γ k
 + µ⋆ ck (uk + γk ) .
 uk + γk
 
-
-Since both terms in parentheses are positive with product wk ck γk µ⋆ = s2k , AM–GM yields
-wk γk
-⋆
-⋆
-/ A): Since
-uk +γk + µ ck (uk + γk ) ≥ 2sk , with equality iff uk = uk . Inactive features (k ∈
-⋆
-⋆
-Bnet ≤ Bcrit (r + 1), ρk ≤ µ , i.e. wk ≤ µ ck γk . Hence for every uk ≥ 0,
-uk µ⋆ ck (uk + γk ) − wk
-uk
-wk
-− µ⋆ ck uk = −
-uk + γk
-uk + γk
-
-
-
-≤ 0,
-
-⋆
-with equality at u⋆k = 0. Summing over k = 1, . . . , M and using budget saturation M
-k=1 ck uk =
-√ ⋆
-Pr
-P
-⋆
-together with k ck uk ≤ Bnet gives V (u) ≤ V (u ) for every feasible
-j=1 (rj / µ − cj γj ) = Bnet √
-P
-u ≥ 0. Substituting a⋆j = 1 − µ⋆ rj /wj into j≤r wj a⋆j immediately yields (18).
-
-P
-
-Corollary 4.2 (Formal Maintenance-Feasibility Bias and High-Weight Fragile Extinction). A
-feature with strictly higher task utility wk can be driven to identically zero optimal availability
-whenever its fragility γk lowers ρk = wk /(ck γk ) below µ⋆ (Bnet ):
-9
 
 (a) Exact KKT Water-Filling & Sharp Cutoffs
 B4 = 6 (k = 4 enters)
@@ -1049,7 +1016,7 @@ Optimal availability ak⋆ (Bnet)
 
 B2
 
-(b) Active Saturation vs. Passive SNR (Thm. 6.1)
+(b) Active Saturation vs. Passive SNR (Thm. 7.1)
 
 0.6
 0.4
@@ -1115,6 +1082,44 @@ Shared net budget Bnet (fixed local noise γ1 = 1)
 Figure 3: (a) Exact 4-feature KKT water-filling availability curves a⋆k (Bnet ) for w = (16, 9, 4, 16),
 γ = (1, 1, 1, 16), showing sharp rational phase-transition thresholds Bcrit = 1/3, 3/2, 6 and complete extinction of high-weight fragile Feature 4 for Bnet ≤ 6 (Theorem 4.1, Corollary 4.2).
 (b) Competitor-drop discriminator (Theorem 7.1): at fixed local noise γ1 = 1, adding a higherefficiency competitor depresses a⋆1 from 2/3 to 1/4 at Bnet = 2 and to 0 for Bnet ≤ 1.
+Since both terms in parentheses are positive with product wk ck γk µ⋆ = s2k , AM–GM yields
+wk γk
+⋆
+⋆
+/ A): Since
+uk +γk + µ ck (uk + γk ) ≥ 2sk , with equality iff uk = uk . Inactive features (k ∈
+⋆
+⋆
+Bnet ≤ Bcrit (r + 1), ρk ≤ µ , i.e. wk ≤ µ ck γk . Hence for every uk ≥ 0,
+uk µ⋆ ck (uk + γk ) − wk
+uk
+wk
+− µ⋆ ck uk = −
+uk + γk
+uk + γk
+
+
+
+≤ 0,
+
+⋆
+with equality at u⋆k = 0. Summing over k = 1, . . . , M and using budget saturation M
+k=1 ck uk =
+√ ⋆
+Pr
+P
+⋆
+together with k ck uk ≤ Bnet gives V (u) ≤ V (u ) for every feasible
+j=1 (rj / µ − cj γj ) = Bnet √
+P
+⋆
+u ≥ 0. Substituting aj = 1 − µ⋆ rj /wj into j≤r wj a⋆j immediately yields (18).
+
+P
+
+Corollary 4.2 (Formal Maintenance-Feasibility Bias and High-Weight Fragile Extinction). A
+feature with strictly higher task utility wk can be driven to identically zero optimal availability
+whenever its fragility γk lowers ρk = wk /(ck γk ) below µ⋆ (Bnet ):
 (i) Exact 2-feature witness (Lean-certified): With w = (4, 9), c = (1, 1), γ = (1, 9) (ρ1 = 4, ρ2 = 1)
 and Bnet = 1/2, Feature 2 has strictly larger task weight (w2 = 9 > 4 = w1 ) yet at µ⋆ = 16/9 >
 ρ2 = 1 the unique global optimum is u⋆ = (1/2, 0) (a⋆1 = 1/3, a⋆2 = 0, V ⋆ = 4/3).
@@ -1131,7 +1136,10 @@ Discrete Duality Gaps
 Referees of v1 rightly objected that writing Eπ [Fvar (q)] + λPmaint (q, π) directly on abstract variational beliefs (q, π) is both mathematically ill-posed (because distinct physical implementations of
 the same belief incur different holding powers) and dimensionally inconsistent (adding dimensionless
 nats to Watts or heterogeneous effort proxies). We resolve both issues completely.
-Definition 5.1 (Belief-to-Substrate Encoding Map and Calibrated Variational Objective). Let
+
+10
+
+Definition 5.1 (Belief-to-Substrate Encoding Map and Calibrated Variational Objective). Let
 Q ⊆ ∆(S) be a space of recognition beliefs over latent variables S, Π a policy set, and Msub the
 space of physical substrate states on (X , Q, π). A belief-to-substrate encoding map is an explicit
 map Φ : Q × Π → Msub assigning each belief–policy pair a physical implementation µ = Φ(q, π)
@@ -1155,14 +1163,14 @@ Pmaint
 (q, π; E) := inf Φ∈E Pmaint (Φ(q, π)) is well-defined and satisfies Pmaint
 (q, π; E) ≤ Pmaint (Φ(q, π))
 for every Φ ∈ E.
-10
-
-Theorem 5.2 (Encoding Non-Invariance Obstruction and Dimensional Scale Invariance).
+Theorem 5.2 (Encoding Non-Invariance Obstruction and Dimensional Scale Invariance).
 (i) Encoding non-invariance obstruction: There exist two lossless encodings Φ1 , Φ2 of the identical
 belief q (Fvar (Φ1 ) = Fvar (Φ2 ) = 1/2, same macrostate occupancy p = 3/4 over prior πB = 1/2)
-implemented respectively on an active leaky register (γ = 1) and a passively protected register
-(γ = 0), such that Pmaint (Φ1 ) = 4(3/4 − 1/2)2 = 1/4 > 0 = Pmaint (Φ2 ). Hence no well-defined
-functional Pmaint (q, π) exists on abstract beliefs without specifying Φ or an encoder family E.
+implemented respectively on an active leaky register (γgap = 1) and a passively protected
+register (γgap = 0) at bath temperature T > 0, such that by Theorem 2.3, Pmaint (Φ1 ) ≥
+4kB T (3/4 − 1/2)2 = 14 kB T > 0 = Pmaint (Φ2 ) (normalizing kB T = 1 in our rational Lean 4
+witness). Hence no well-defined functional Pmaint (q, π) exists on abstract beliefs without
+specifying Φ or an encoder family E.
 (ii) Dimensional scale invariance: Under any positive rescaling of energy units by α > 0 and time
 units by τ > 0 (βeff 7→ βeff /α, T 7→ τ T , Pmaint 7→ (α/τ )Pmaint ), the calibrated objective (19) is
 strictly invariant.
@@ -1188,13 +1196,15 @@ is immediate algebra. For (iii), weak duality follows from F + λP ≥ inf Jλ a
 the 3-encoding witness, if λ < 1/2 then Jλ (em ) − Jλ (e1 ) = 3 − 4λ > 1 > 0; if λ ≥ 1/2 then
 Jλ (em ) − Jλ (e2 ) = 4λ − 1 ≥ 1 > 0. The dual optimum is attained at λsw = 1/2 with value
 (1 + 5) − (1/2) · 7 = 5/2 < 4, giving exact gap ∆ = 3/2.
-Corollary 5.4 (Operational Global Workspace Broadcast Latency Feasibility). In a discrete-time
-broadcast architecture [2, 8, 7] requiring Nbc steps to route a feature from local encoding to global
-m0
-report with margin mε , if Nbc > 1−λ
-λ ( mε − 1), then by Theorem 3.4(ii) no unmaintained state can
-sustain broadcast availability (pNbc < 1 − ε); active maintenance is mathematically necessary for
-access stability.
+11
+
+Corollary 5.4 (Operational Global Workspace Broadcast Latency Feasibility). In a discrete-time
+broadcast architecture [2, 8, 7] with per-step decay factor λdec ∈ (0, 1) requiring Nbc steps to route
+dec m0
+a feature from local encoding to global report with margin mε , if Nbc > 1−λ
+λdec ( mε − 1), then by
+Theorem 3.4(ii) no unmaintained state can sustain broadcast availability (pNbc < 1 − ε); active
+maintenance is mathematically necessary for access stability.
 
 6
 
@@ -1207,9 +1217,7 @@ Pextra = Pmin ) and the passive-stability limit (vanishing loss rate of the targ
 statement seen from two sides.” We hereby explicitly retract that claim as mathematically
 false. The two properties are logically independent: all four truth-table cells are nonempty, as
 established below.
-11
-
-Theorem 6.1 (Four-Regime Separation Theorem). Consider a coarse-grained partition B =
+Theorem 6.1 (Four-Regime Separation Theorem). Consider a coarse-grained partition B =
 d
 {B1 , B2 } of microstates with population drift ṗ := dt
 µt (B1 ) t=0 and a refined target feature h with
@@ -1219,16 +1227,21 @@ uncontrolled loss rate ḣloss . Define:
 (PS) Passive Stability : ḣloss = 0.
 
 Neither (FB) ⇒ (PS) nor (PS) ⇒ (FB) holds in general. Specifically, all four regimes (FB, PS) ∈
-{T, F}2 are realized by explicit finite-dimensional witnesses on the four-state block-reversible
-chain X = {0, 1} ⊔ {2, 3} (πi = 1/4, intra-block rate γin , inter-block rate γout , population drift
-ṗ = γout (µ(B2 ) − µ(B1 )), and intra-block parity h = µ0 − µ1 with loss rate ḣloss = 2γin h):
-(1) Regime (T, T) (True Passive Stability): µ = (1/4, 1/4, 1/4, 1/4), γin = γout = 1: ṗ = 0,
-ḣloss = 0, σ(µ) = 0.
+{T, F}2 are realized by explicit finite-dimensional witnesses on the four-state product/block-reversible
+chain X = XA ×XB ∼
+= {0, 1}⊔{2, 3} (πi = 1/4, intra-block A-flip rate γin on 0 ↔ 1 and 2 ↔ 3, interblock B-flip rate γout on 0 ↔ 2 and 1 ↔ 3, macrostate population drift ṗB = γout (µ(B2 ) − µ(B1 )),
+and A-marginal parity feature hA := (µ0 + µ2 ) − (µ1 + µ3 ) with exact uncontrolled loss rate
+ḣA,loss = 2γin hA ; when γout = 0, intra-block parity h := µ0 − µ1 also obeys exact ḣloss = 2γin h):
+(1) Regime (T, T) (True Passive Stability): µ = (1/4, 1/4, 1/4, 1/4), γin = γout = 1: ṗB = 0,
+ḣA,loss = ḣloss = 0, σ(µ) = 0.
 (2) Regime (T, F) (Refutation of v1 Section 4.5):
-• Classical 4-state witness: µ = (2/5, 1/10, 1/4, 1/4), γin = γout = 1. Macrostate populations
-are stationary (µ(B1 ) = µ(B2 ) = 1/2 =⇒ ṗ = 0, exact free-baseline), yet intra-block parity
-h = 3/10 decays at rate ḣloss = 3/5 > 0 with density ratio ρ0 /ρ1 = (8/5)/(2/5) = 4 = 22
-and strictly positive entropy production σ(µ) = 53 ln 2 > 25 > 0.
+• Classical 4-state witness: µ = (2/5, 1/10, 1/4, 1/4), γin = 1, γout = 0 (block-decoupled
+intra-block relaxation). Macrostate populations are strictly stationary (µ(B1 ) = µ(B2 ) =
+1/2 =⇒ ṗB = 0, exact free-baseline), yet intra-block parity h = µ0 − µ1 = 3/10 (and
+A-parity hA = 3/10) decays at exact rate ḣloss = 2γin h = 3/5 > 0 with density ratio
+ρ0 /ρ1 = (8/5)/(2/5) = 4 = 22 and exact entropy production σ(µ) = 35 ln 2 > 25 > 0.
+(Adding inter-block coupling γout > 0 preserves ṗB = 0 while only adding nonnegative
+inter-block dissipation, keeping σ(µ) ≥ 35 ln 2 > 25 > 0.)
 • Quantum pure-dephasing witness (matching [9]): Qubit state ρ =
 
 1/2 c 
@@ -1237,43 +1250,26 @@ c 1/2
 
 Γ
 
-under pure dephasing L(ρ) = 2ϕ (ZρZ − ρ) (Γϕ = 1) has stationary diagonal populations
-(ṗ = 0, free-baseline), yet coherence decays at rate Ċloss = 12 ln 3 > 2Γϕ C(ρ) > 4c2 = 1/4 >
-0.
-(3) Regime (F, T) (Decoupled Protected Feature on Non-Stationary Substrate): µ =
-(3/8, 3/8, 1/8, 1/8), γin = 0, γout = 1: macrostate populations drift (ṗ = −1/2 ̸= 0), yet
-intra-block parity is passively protected (ḣloss = 0).
-(4) Regime (F, F) (Generic Active Maintenance): µ = (1/2, 1/4, 1/8, 1/8), γin = γout = 1:
-ṗ = −1/2 ̸= 0 and ḣloss = 1/2 > 0.
-rational arithmetic verifies ṗ and ḣloss in all four cases. In Case (2), ρ0 = 8/5,
-Proof. Direct p
-ρ1 = 2/5, u = ρ0 /ρ1 = 2, and Lemma 2.2 (M = 0, t = 1/3) certifies σ(µ) = 14 (6/5) ln 4 = 35 ln 2 >
+under pure dephasing L(ρ) = 2ϕ (ZρZ − ρ) (Γϕ = 1, so ċ = −Γϕ c) has stationary diagonal
+populations (ṗ = 0, free-baseline), yet relative-entropy coherence decays at exact rate
 1
-4 (6/5)(4/3) = 2/5 > 0. Each witness is machine-checked in MarkovMaintenanceBounds.lean.
+2
+Ċloss = Γϕ c ln 1+2c
+1−2c = 4 ln 3 ≈ 0.2747 > 2Γϕ C(ρ) ≈ 0.2616 > 4c = 1/4 > 0.
+(3) Regime (F, T) (Decoupled Protected Feature on Non-Stationary Substrate): On the product
+chain with γin = 0 (A-subsystem passively protected) and γout = 1 (B-subsystem relaxing), take
+µ = (9/16, 3/16, 3/16, 1/16) (equivalently (3/4, 1/4)A ⊗ (3/4, 1/4)B ): macrostate B-populations
+drift (ṗB = −1/2 ̸= 0, non-free-baseline), while the nontrivial target feature hA = 1/2 > 0 is
+passively conserved (ḣA,loss = 0). In our Lean 4 witness regime_FT_decoupled_protected,
+the same (F, T) separation is also certified at µ = (3/8, 3/8, 1/8, 1/8) with γin = 0, γout = 1.
 
-7
-
-Operational Non-Tautological Protocols, Discriminator Theorem, and Scope Limitations
-
-To address v1’s criticism that its predictions were qualitative, near-tautological, and confounded
-maintenance saturation with passive SNR loss, we specify an independent parameter-identification
-protocol and prove a quantitative discriminator theorem.
-Independent open-loop identification. On any instrumented synthetic or neuromorphic
-agent (e.g., leaky stochastic SRAM registers, analog memristive crossbars, or noisy recurrent neural
-circuits), every parameter in Sections 3–4 is measured prior to and independently of closed-loop
-task failure: (1) measure Pbase at idle rest; (2) measure one-shot loading work Wkload by integrating
-transient write power during state preparation; (3) gate active refresh OFF after loading to
-measure open-loop free-decay rate γk = τk−1 from the exponential decay of readout log-odds; and
-(4) measure closed-loop steady-state power draw Pk = ck uk above Pbase .
-Theorem 7.1 (Active Maintenance Saturation vs. Passive SNR Competitor-Drop Discriminator).
-Consider a target feature 1 (w1 , c1 , γ1 > 0) held at constant local decay rate γ1 and constant initial
 12
 
 Variational free energy Fvar(q, π) [nats]
 
-(a) Discrete Non-Convex Pareto Duality Gap (Thm. 4.2)
+(a) Discrete Non-Convex Pareto Duality Gap (Thm. 5.3)
 
-(b) Four-Regime Separation Theorem (Thm. 5.1)
+(b) Four-Regime Separation Theorem (Thm. 6.1)
 Regime (T, T)
 True Passive StabilityRegime (T, F) — REFUTES v1 §4.5
 
@@ -1287,9 +1283,6 @@ Free Baseline
 em(6, 4)
 
 4
-
-μ = ( 14 , 14 , 14 , 14 )
-ṗ = 0, ḣ = 0, σ = 0
 
 Duality gap Δ = 32
 
@@ -1319,6 +1312,9 @@ Non-Free Baseline
 
 Physical maintenance power Pmaint(Φ(q, π))
 
+μ = ( 14 , 14 , 14 , 14 )
+ṗ = 0, ḣ = 0, σ = 0
+
 1 , 1 , 1 ): ṗ = 0
 μ = ( 25 , 10
 4 4
@@ -1332,9 +1328,8 @@ Decoupled Protected
 Regime (F, F)
 Generic Active
 
-μ = ( 38 , 38 , 18 , 18 ), γin = 0
-
-ṗ = − 12 ≠ 0, ḣ = 0
+A × B: γA = 0, γB = 1
+ṗ B = − 12 ≠ 0, h = 12 , ḣ = 0
 
 μ = ( 12 , 14 , 18 , 18 )
 ṗ = − 12 , ḣ = 12 > 0
@@ -1349,14 +1344,56 @@ Figure 4: (a) Discrete 3-encoding Pareto trade-off (Pmaint , Fvar ) demonstratin
 ∆ = 3/2 at hard budget B = 7: intermediate encoding em = (6, 4) is uniquely budget-optimal yet
 strictly unreachable under every linear penalty λ ≥ 0 (Theorem 5.3(iii)). (b) 2×2 Four-Regime
 Separation Diagram (Theorem 6.1) explicitly highlighting the (T, F) refutation of v1 Section 4.5.
-encoding SNR under shared net budget Bnet > 0. Under a passive local-SNR null model (no shared
-maintenance budget), introducing an unrelated competitor feature 0 on a disjoint sensor/readout
-channel leaves a1 invariant. Under the KKT maintenance-constrained model (Theorem 4.1),
-introducing a higher-efficiency
-competitor feature 0 with ρ0 > µ⋆solo (Bnet ) strictly increases the
+(4) Regime (F, F) (Generic Active Maintenance): µ = (1/2, 1/4, 1/8, 1/8), γin = γout = 1: both
+macrostate populations (ṗB = −1/2 ̸= 0) and A-parity (hA = 1/4, ḣA,loss = 1/2 > 0) decay
+strictly.
+Proof. Direct rational arithmetic verifies ṗB and ḣA,loss in all four cases; because XA × XB is
+a product generator Q = QA ⊗ I + I ⊗ QB , the B-marginal drift depends solely on γout and
+the A-marginal parity loss p
+ḣA,loss = 2γin hA depends solely on γin . In Case (2) (γout = 0),
+ρ0 = 8/5, ρ1 = 2/5, u = ρ0 /ρ1 = 2, and Lemma 2.2 (M = 0, t = 1/3) certifies σ(µ) =
+1
+3
+1
+d
+4 (6/5) ln 4 = 5 ln 2 > 4 (6/5)(4/3) = 2/5 > 0. For the qubit witness, dt c = −Γϕ c implies Ċloss =
+d 1
+1+2c
+− dt
+[( 2 + c) ln(1 + 2c) + ( 12 − c) ln(1 − 2c)] = Γϕ c ln 1−2c
+= 14 ln 3 > 2Γϕ C(ρ) > 4c2 = 1/4 (certified
+zero-float in Suite 2). Each regime is machine-checked in MarkovMaintenanceBounds.lean.
+
+7
+
+Operational Non-Tautological Protocols, Discriminator Theorem, and Scope Limitations
+
+To address v1’s criticism that its predictions were qualitative, near-tautological, and confounded
+maintenance saturation with passive SNR loss, we specify an independent parameter-identification
+protocol and prove a quantitative discriminator theorem.
+Independent open-loop identification. On any instrumented synthetic or neuromorphic
+agent (e.g., leaky stochastic SRAM registers, analog memristive crossbars, or noisy recurrent neural
+circuits), every parameter in Sections 3–4 is measured prior to and independently of closed-loop
+task failure: (1) measure Pbase at idle rest; (2) measure one-shot loading work Wkload by integrating
+transient write power during state preparation; (3) gate active refresh OFF after loading to
+measure open-loop free-decay rate γk = τk−1 from the exponential decay of readout log-odds; and
+(4) measure closed-loop steady-state power draw Pk = ck uk above Pbase .
+Theorem 7.1 (Active Maintenance Saturation vs. Passive SNR Competitor-Drop Discriminator).
+Consider a target feature 1 (w1 , c1 , γ1 > 0) that is active in the baseline regime (a⋆,solo
+(Bnet ) > 0,
+1
+i.e. ρ1 > µ⋆solo (Bnet )) and held at constant local decay rate γ1 and constant initial encoding SNR
+under shared net budget Bnet > 0. Under a passive local-SNR null model (no shared maintenance
+budget), introducing an unrelated competitor feature 0 on a disjoint sensor/readout channel leaves
+13
+
+a1 invariant. Under the KKT maintenance-constrained model (Theorem 4.1), introducing a
+higher-efficiency
+competitor feature 0 with ρ0 > µ⋆solo (Bnet ) strictly increases the shadow price
 q
 p
-shadow price ( µ⋆joint > µ⋆solo ) and strictly depresses target availability:
+( µ⋆joint > µ⋆solo )—whether or not lower-efficiency features are evicted—and strictly depresses
+target availability:
 a⋆,joint
 (Bnet ) = max
 1
@@ -1385,51 +1422,78 @@ w1
 For the exact benchmark w1 = 4, c1 = 1, γ1 = 1 (ρ1 = 4) with competitor w0 = 16, c0 = 1, γ0 = 1
 (ρ0 = 16), at Bnet = 2 availability drops from a⋆,solo
 = 2/3 to a⋆,joint
-= 1/4, and for all Bnet ≤ 1
+= 1/4, and for all Bnet ∈ (0, 1]
 1
 1
-⋆,joint
 ⋆,solo
-feature 1 undergoes complete extinction (a1
-= 0 vs. a1
-= Bnet /(Bnet + 1) > 0; Figure 3(b)).
-Proof. With Sr = j∈A rj ,pScg = j∈A cj γj , and competitor (r0 , c0 γ0 ) satisfying r0 /(c0 γ0 ) =
+feature 1 undergoes complete extinction (a⋆,joint
+=
+0
+vs.
+a
+=
+B
+net /(Bnet + 1) > 0; Figure 3(b)).
+1
+1
+Proof. Define the optimal power demand function DS (µ) := k∈S ck max 0, wk γk /(ck µ) − γk ,
+which is continuous and strictly decreasing on (0, maxk∈S ρk ) with
+DS (µ⋆S ) = Bnet . Adding
+q
+competitor 0 with ρ0 > µ⋆solo adds a strictly positive term c0 ( w0 γ0 /(c0 µ⋆solo ) − γ0 ) > 0, so
+Djoint (µ⋆solo ) > Dsolo (µ⋆solo ) = Bnet = Djoint (µ⋆joint ). By strict monotonicity of Djoint , this forces
+µ⋆joint > µ⋆solo unconditionally (even when adding competitor 0 evicts one or more active features from
+p
+p
 √
-ρ0 > Sr /(Bnet + Scg ) = µ⋆solo , cross-multiplying yields r0 (Bnet + Scg ) > Sr c0 γ0 , which is
-algebraically equivalent to the strict mediant inequality
-P
+the active set). Because a⋆,solo
+= 1 − µ⋆solo c1 γ1 /w1 > 0, strictly increasing µ⋆ strictly lowers
+1
+Sr +r0
+r
+< Bnet +S
+a⋆1 . In the non-evicting regime (Ajoint = Asolo ∪ {0}), the mediant identity BnetS+S
+cg
+cg +c0 γ0
+p
 
 P
+
+(certified in Lean 4 by kkt_discriminator_competitor_drop) gives
+Bnet = 2,
+
+µsolo = 2/3, a⋆,solo
+= 2/3, and
+1
+
+p ⋆
 
 q
-Sr
-Sr + r0
-<
-= µ⋆joint .
-Bnet + Scg
-Bnet + Scg + c0 γ0
-p
-√ p
-Multiplying by c1 γ1 /w1 > 0 strictlyq
-lowers 1 − µ⋆ c1 γ1 /w1 . Direct substitution at Bnet = 2
-p
-= 1 − 3/4 = 1/4.
-gives µ⋆solo = 2/3, a⋆,solo
-= 2/3, and µ⋆joint = 6/4 = 3/2, a⋆,joint
-1
+
+q
+
+
+
+µ⋆joint in closed form: at
+
+µ⋆joint = 6/4 = 3/2, a⋆,joint
+= 1 − 3/4 = 1/4; for
 1
 
+Bnet ∈ (0, 1], µ⋆joint = 16/(Bnet + 1)2 ≥ 4 = ρ1 , yielding a⋆,joint
+= 0.
+1
 In addition, sweeping readout delay T across the open-loop-predicted crossover T ⋆ = (WBload −
-WAload )/(PA −PB ) (Theorem 3.4(i)) yields a zero-free-parameter sign flip in energy-optimal encoding
+load
+WA )/(PA −PB ) (Theorem 3.4(i)) yields a zero-free-parameter sign flip in energy-optimal encoding
 preference, directly testable in synthetic and neuromorphic hardware without circularity.
+
 Honest scope, demarcation, and explicit non-claims. We enforce a strict three-tier epistemic boundary:
 (a) Proved mathematical results (Sections 2–7): All theorems, bounds, duality gaps, and regime
 separations hold rigorously for the specified finite-state Markov, coupled-budget, KKT waterfilling, and encoding-map active-inference models.
 (b) Direct engineering domain: Synthetic RL/active-inference agents and neuromorphic hardware
 with metered power caps Pavail , resting power Pbase , and open-loop decay rates γk .
-13
-
-(c) Unverified biological/cognitive hypotheses: Analogies to persistent versus activity-silent working
+(c) Unverified biological/cognitive hypotheses: Analogies to persistent versus activity-silent working
 memory [20, 27], cortical resting versus signaling ATP budgets [1], and Global Workspace
 broadcast stability [2, 8, 7] remain external empirical hypotheses. No empirical neuroscience or
 psychophysics dataset is analyzed here.
@@ -1442,37 +1506,8 @@ Formal Verification Architecture and Exact Reproducibility
 
 Every theorem, inequality, and constructive counterexample in Sections 2–7 is verified through two
 independent, zero-float formal pipelines hosted in the public MIT repository https://github.c
-om/lluiseriksson/maintenance-constraint-availability-v2 (release tag v1.0.0):
-1. Standalone zero-Mathlib Lean 4.36.0 formalization (lean/):
-Built over a polymorphic linearly ordered commutative field OrdField F (extending Lean 4 core’s
-Lean.Grind.Field) instantiated constructively by exact rationals QField. All four modules
-(OrderedFieldCore.lean, MarkovMaintenanceBounds.lean, MultiFeatureCapacity.lean,
-EncodingActiveInference.lean) compile cleanly under -DwarningAsError=true with 0
-sorry, 0 warnings, and 0 native_decide. Running lean/AuditAxioms.lean certifies that
-all 57 headline declarations depend strictly on standard Lean 4 axioms within [propext,
-Classical.choice, Quot.sound] (Table 2).
-2. AST-audited zero-float exact Python/SymPy suite (src/, tests/): src/ast_zero_float_
-audit.py inspects every AST node across src/ and tests/ and enforces strictly zero
-float literals, complex literals, float() casts, .evalf() calls, or floating-point library imports. src/exact_verify.py runs 7 exact rational/symbolic verification suites (producing
-data/exact_certificates.json), and pytest -W error passes 8/8 tests.
-Exact reproducibility commands. From the repository root (with Lean 4.36.0 via elan and
-Python 3.12 with sympy and pytest):
-lake build
-lake env lean -DwarningAsError=true lean/AuditAxioms.lean
-python src/ast_zero_float_audit.py
-python src/exact_verify.py
-pytest -W error -v
+om/lluiseriksson/maintenance-constraint-availability-v2 (release tag v1.0.1):
 
-References
-[1] David Attwell and Simon B. Laughlin. An energy budget for signaling in the grey matter of
-the brain. Journal of Cerebral Blood Flow & Metabolism, 21(10):1133–1145, 2001.
-[2] Bernard J. Baars. A Cognitive Theory of Consciousness. Cambridge University Press, 1988.
-[3] Andre C. Barato and Udo Seifert. Thermodynamic uncertainty relation for biomolecular
-processes. Physical Review Letters, 114(15):158101, 2015.
-[4] Ned Block. On a confusion about a function of consciousness. Behavioral and Brain Sciences,
-18(2):227–247, 1995.
-[5] David J. Chalmers. Facing up to the problem of consciousness. Journal of Consciousness
-Studies, 2(3):200–219, 1995.
 14
 
 Table 2: Theorem-to-Lean 4.36.0 cross-reference for key headline declarations (subset of all 57
@@ -1580,6 +1615,38 @@ Thm. 7.1
 
 MultiFeatureCapacity.lean
 
+1. Standalone zero-Mathlib Lean 4.36.0 formalization (lean/):
+Built over a polymorphic linearly ordered commutative field OrdField F (extending Lean 4 core’s
+Lean.Grind.Field) instantiated constructively by exact rationals QField. All four modules
+(OrderedFieldCore.lean, MarkovMaintenanceBounds.lean, MultiFeatureCapacity.lean,
+EncodingActiveInference.lean) compile cleanly under -DwarningAsError=true with 0
+sorry, 0 warnings, and 0 native_decide. Running lean/AuditAxioms.lean certifies that
+all 57 headline declarations depend strictly on standard Lean 4 axioms within [propext,
+Classical.choice, Quot.sound] (Table 2).
+2. AST-audited zero-float exact Python/SymPy suite (src/, tests/): src/ast_zero_float_
+audit.py inspects every AST node across src/ and tests/ and enforces strictly zero
+float literals, complex literals, float() casts, .evalf() calls, or floating-point library imports. src/exact_verify.py runs 7 exact rational/symbolic verification suites (producing
+data/exact_certificates.json), and pytest -W error passes 8/8 tests.
+Exact reproducibility commands. From the repository root (with Lean 4.36.0 via elan and
+Python 3.12 with sympy and pytest):
+15
+
+lake build
+lake env lean -DwarningAsError=true lean/AuditAxioms.lean
+python src/ast_zero_float_audit.py
+python src/exact_verify.py
+pytest -W error -v
+
+References
+[1] David Attwell and Simon B. Laughlin. An energy budget for signaling in the grey matter of
+the brain. Journal of Cerebral Blood Flow & Metabolism, 21(10):1133–1145, 2001.
+[2] Bernard J. Baars. A Cognitive Theory of Consciousness. Cambridge University Press, 1988.
+[3] Andre C. Barato and Udo Seifert. Thermodynamic uncertainty relation for biomolecular
+processes. Physical Review Letters, 114(15):158101, 2015.
+[4] Ned Block. On a confusion about a function of consciousness. Behavioral and Brain Sciences,
+18(2):227–247, 1995.
+[5] David J. Chalmers. Facing up to the problem of consciousness. Journal of Consciousness
+Studies, 2(3):200–219, 1995.
 [6] David J. Chalmers. The Conscious Mind: In Search of a Fundamental Theory. Oxford
 University Press, 1996.
 [7] Stanislas Dehaene. Consciousness and the Brain: Deciphering How the Brain Codes Our
@@ -1593,10 +1660,7 @@ https://airr.science/papers/ARR-2025-76C3S3SSMP8HJ8NF/.
 [10] Lluis Eriksson. The Heisenberg cut as a resource boundary: An operational outlook from
 coherence maintenance costs, 2025. AIRR.SCIENCE record ARR-2025-1Q29S482V08T1VV0,
 https://airr.science/papers/ARR-2025-1Q29S482V08T1VV0/.
-
-15
-
-[11] Lluis Eriksson. Operational coherence maintenance and the quantum–classical boundary: Formal definitions, falsifiable protocols, and an outlook for cognitive systems, 2025.
+[11] Lluis Eriksson. Operational coherence maintenance and the quantum–classical boundary: Formal definitions, falsifiable protocols, and an outlook for cognitive systems, 2025.
 AIRR.SCIENCE record ARR-2025-199995HEM58RZAPN, https://airr.science/papers/
 ARR-2025-199995HEM58RZAPN/.
 [12] Karl Friston. The free-energy principle: a unified brain theory? Nature Reviews Neuroscience,
@@ -1607,7 +1671,10 @@ Cognition, 204:104394, 2020.
 Physical Review Letters, 86(16):3463–3466, 2001.
 [15] Jordan M. Horowitz and Todd R. Gingrich. Thermodynamic uncertainty relations constrain
 non-equilibrium fluctuations. Nature Physics, 16(1):15–20, 2020.
-[16] Rolf Landauer. Irreversibility and heat generation in the computing process. IBM Journal of
+
+16
+
+[16] Rolf Landauer. Irreversibility and heat generation in the computing process. IBM Journal of
 Research and Development, 5(3):183–191, 1961.
 [17] Simon B. Laughlin, Rob R. de Ruyter van Steveninck, and John C. Anderson. The metabolic
 cost of neural information. Nature Neuroscience, 1(1):36–41, 1998.
@@ -1636,6 +1703,6 @@ framework. Trends in Cognitive Sciences, 19(7):394–405, 2015.
 theory: from consciousness to its physical substrate. Nature Reviews Neuroscience, 17(7):450–
 461, 2016.
 
-16
+17
 
 
